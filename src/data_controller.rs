@@ -337,7 +337,7 @@ pub(super) struct BackupRestore {
     pub(super) preferences: bool,
 }
 
-/// Restores a Flectar Mail account backup: account settings, profiles,
+/// Restores a Mail Fork account backup: account settings, profiles,
 /// colors, and preferences. Existing accounts are kept unchanged.
 /// The preferences a backup brings back into `settings`. A backup is only a
 /// file anyone can make, so none of them weakens privacy.
@@ -611,7 +611,7 @@ pub(super) fn restore_account_backup(
         let backup: serde_json::Value =
             serde_json::from_slice(bytes).map_err(|error| format!("invalid JSON: {error}"))?;
         if backup.get("format").and_then(|value| value.as_str()) != Some(account_backup::FORMAT) {
-            return Err("this is not a Flectar Mail account backup".into());
+            return Err("this is not a Mail Fork account backup".into());
         }
         let Some(version) = backup.get("version").and_then(|value| value.as_u64()) else {
             return Err("this backup version is not supported".into());
@@ -803,7 +803,7 @@ fn backup_dialog(app: &AppWindow, title: UiMessage) -> documents::DocumentDialog
     documents::DocumentDialog {
         title: translated(app, &title).to_string(),
         filter: Some((
-            translated(app, &UiMessage::plain("Flectar Mail backup")).to_string(),
+            translated(app, &UiMessage::plain("Mail Fork backup")).to_string(),
             &["json"],
         )),
         directory: None,
@@ -1481,7 +1481,7 @@ pub(super) fn register_data_management_callbacks(
             "flectar-mail-backup-{}.json",
             Local::now().format("%Y-%m-%d")
         );
-        let dialog = backup_dialog(&app, UiMessage::plain("Export Flectar Mail account backup"));
+        let dialog = backup_dialog(&app, UiMessage::plain("Export Mail Fork account backup"));
         let request = documents::export_bytes(
             documents_for_backup.clone(),
             paths_for_backup.temp_dir(),
@@ -1797,7 +1797,7 @@ pub(super) fn register_data_management_callbacks(
                     app.set_storage_usage(ModelRc::default());
                     app.invoke_load_storage_usage();
                     app.set_sync_status(UiMessage::plain(
-                        "All local Flectar Mail data was deleted.",
+                        "All local Mail Fork data was deleted.",
                     ));
                 }
                 Err(error) => app.set_sync_status(UiMessage::detail(

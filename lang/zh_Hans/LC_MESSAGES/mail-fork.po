@@ -353,11 +353,11 @@ msgid ""
 "Only what you use an AI feature on: the conversation you summarize, or the "
 "text you ask it to work on. It gets the text a message shows, not text a "
 "sender hid in it, and never your other mail. AI text can be wrong, so "
-"Flectar Mail marks it, and nothing it writes goes out until you send it."
+"Mail Fork marks it, and nothing it writes goes out until you send it."
 msgstr ""
 "服务器只会收到您使用 AI 功能所针对的内容：您要总结的会话，或您要求它处理的文"
 "本。它获取的是邮件显示出来的文本，而非发件人隐藏在其中的文本，并且绝不会获取"
-"您的其他邮件。AI 生成的内容可能有误，因此 Flectar Mail 会加以标注，而且在您发"
+"您的其他邮件。AI 生成的内容可能有误，因此 Mail Fork 会加以标注，而且在您发"
 "送之前，它所写的任何内容都不会发出。"
 
 #: ui/app-icon.slint:19 ui/components/composer-actions.slint:24
@@ -946,9 +946,9 @@ msgstr "无法保存清理偏好设置：{}"
 
 #: ui/app.slint:366
 #, fuzzy
-#| msgid "Allow Flectar Mail to change Gmail settings in your browser."
-msgid "Allow Flectar Mail to change Outlook settings in your browser."
-msgstr "在浏览器中允许 Flectar Mail 更改 Gmail 设置。"
+#| msgid "Allow Mail Fork to change Gmail settings in your browser."
+msgid "Allow Mail Fork to change Outlook settings in your browser."
+msgstr "在浏览器中允许 Mail Fork 更改 Gmail 设置。"
 
 #: ui/app.slint:367
 #, fuzzy
@@ -1654,37 +1654,37 @@ msgid "Saving close behavior…"
 msgstr "正在保存关闭行为…"
 
 #: ui/app.slint:540
-msgid "Closing the window will now keep Flectar Mail in the tray."
-msgstr "现在关闭窗口会将 Flectar Mail 保留在托盘中。"
+msgid "Closing the window will now keep Mail Fork in the tray."
+msgstr "现在关闭窗口会将 Mail Fork 保留在托盘中。"
 
 #: ui/app.slint:541
-msgid "Closing the window will now quit Flectar Mail."
-msgstr "现在关闭窗口将退出 Flectar Mail。"
+msgid "Closing the window will now quit Mail Fork."
+msgstr "现在关闭窗口将退出 Mail Fork。"
 
 #: ui/app.slint:542
 msgid ""
-"Closing the window will now keep Flectar Mail running in the background."
-msgstr "现在关闭窗口后，Flectar Mail 会继续在后台运行。"
+"Closing the window will now keep Mail Fork running in the background."
+msgstr "现在关闭窗口后，Mail Fork 会继续在后台运行。"
 
 #: ui/app.slint:543
-msgid "Your desktop did not allow Flectar Mail to run in the background."
-msgstr "您的桌面环境不允许 Flectar Mail 在后台运行。"
+msgid "Your desktop did not allow Mail Fork to run in the background."
+msgstr "您的桌面环境不允许 Mail Fork 在后台运行。"
 
 #: ui/app.slint:544
 msgid "Could not save close behavior: {}"
 msgstr "无法保存关闭行为：{}"
 
 #: ui/app.slint:545
-msgid "Flectar Mail will start when you sign in."
-msgstr "Flectar Mail 将在您登录时启动。"
+msgid "Mail Fork will start when you sign in."
+msgstr "Mail Fork 将在您登录时启动。"
 
 #: ui/app.slint:546
-msgid "Flectar Mail is now your default email app."
-msgstr "Flectar Mail 现在已是您的默认电子邮件应用。"
+msgid "Mail Fork is now your default email app."
+msgstr "Mail Fork 现在已是您的默认电子邮件应用。"
 
 #: ui/app.slint:547
-msgid "Choose Flectar Mail for MAILTO in Windows Settings to finish."
-msgstr "请在 Windows 设置中将 MAILTO 协议关联到 Flectar Mail，以完成设置。"
+msgid "Choose Mail Fork for MAILTO in Windows Settings to finish."
+msgstr "请在 Windows 设置中将 MAILTO 协议关联到 Mail Fork，以完成设置。"
 
 #: ui/app.slint:548
 msgid "Windows no longer offers this copy for email links."
@@ -1695,20 +1695,20 @@ msgid "Could not change the default email app: {}"
 msgstr "无法更改默认电子邮件应用：{}"
 
 #: ui/app.slint:550
-msgid "Flectar Mail will no longer start when you sign in."
-msgstr "Flectar Mail 将不再在您登录时启动。"
+msgid "Mail Fork will no longer start when you sign in."
+msgstr "Mail Fork 将不再在您登录时启动。"
 
 #: ui/app.slint:551
 msgid "Could not change startup behavior: {}"
 msgstr "无法更改启动行为：{}"
 
 #: ui/app.slint:552
-msgid "Allow Flectar Mail under Login Items in System Settings to finish."
-msgstr "请在“系统设置”的“登录项”中允许 Flectar Mail 以完成设置。"
+msgid "Allow Mail Fork under Login Items in System Settings to finish."
+msgstr "请在“系统设置”的“登录项”中允许 Mail Fork 以完成设置。"
 
 #: ui/app.slint:553
-msgid "Turn on Flectar Mail under Startup apps in Windows Settings to finish."
-msgstr "请在 Windows 设置的“启动应用”中开启 Flectar Mail，以完成设置。"
+msgid "Turn on Mail Fork under Startup apps in Windows Settings to finish."
+msgstr "请在 Windows 设置的“启动应用”中开启 Mail Fork，以完成设置。"
 
 #: ui/app.slint:558
 msgid "Database snapshot exported to {}."
@@ -1950,12 +1950,12 @@ msgid "Connect an account before creating a backup."
 msgstr "请先连接账户再创建备份。"
 
 #: ui/app.slint:625
-msgid "Export Flectar Mail account backup"
-msgstr "导出 Flectar Mail 账户备份"
+msgid "Export Mail Fork account backup"
+msgstr "导出 Mail Fork 账户备份"
 
 #: ui/app.slint:626
-msgid "Flectar Mail backup"
-msgstr "Flectar Mail 备份"
+msgid "Mail Fork backup"
+msgstr "Mail Fork 备份"
 
 #: ui/app.slint:627 ui/dialogs/import-dialog.slint:407
 #: ui/views/onboarding-view.slint:298
@@ -1991,8 +1991,8 @@ msgid "Creating verified database snapshot…"
 msgstr "正在创建已验证的数据库快照…"
 
 #: ui/app.slint:635
-msgid "All local Flectar Mail data was deleted."
-msgstr "Flectar Mail 的全部本地数据已删除。"
+msgid "All local Mail Fork data was deleted."
+msgstr "Mail Fork 的全部本地数据已删除。"
 
 #: ui/app.slint:636
 msgid "Could not delete all local data: {}"
@@ -2104,12 +2104,12 @@ msgid "Calendar update failed: {}"
 msgstr "日历更新失败：{}"
 
 #: ui/app.slint:675
-msgid "Only events created in Flectar Mail can be edited."
-msgstr "只能编辑在 Flectar Mail 中创建的日程。"
+msgid "Only events created in Mail Fork can be edited."
+msgstr "只能编辑在 Mail Fork 中创建的日程。"
 
 #: ui/app.slint:676
-msgid "Only events created in Flectar Mail can be deleted."
-msgstr "只能删除在 Flectar Mail 中创建的日程。"
+msgid "Only events created in Mail Fork can be deleted."
+msgstr "只能删除在 Mail Fork 中创建的日程。"
 
 #: ui/app.slint:677
 msgid "Calendar storage is unavailable."
@@ -3304,16 +3304,16 @@ msgstr "{} · 来自 {}"
 
 #: ui/app.slint:986
 msgid ""
-"POP3 accounts can't have automatic replies from Flectar Mail. Your "
+"POP3 accounts can't have automatic replies from Mail Fork. Your "
 "provider's webmail may offer them."
 msgstr ""
-"POP3 账户无法由 Flectar Mail 设置自动回复。您的服务商网页邮箱可能提供此功能。"
+"POP3 账户无法由 Mail Fork 设置自动回复。您的服务商网页邮箱可能提供此功能。"
 
 #: ui/app.slint:987
 msgid ""
-"Flectar Mail can't set this account's automatic replies yet. Your provider's "
+"Mail Fork can't set this account's automatic replies yet. Your provider's "
 "webmail can."
-msgstr "Flectar Mail 目前还无法设置此账户的自动回复。您的服务商网页邮箱可以。"
+msgstr "Mail Fork 目前还无法设置此账户的自动回复。您的服务商网页邮箱可以。"
 
 #: ui/app.slint:988
 msgid ""
@@ -3342,10 +3342,10 @@ msgstr ""
 
 #: ui/app.slint:992
 msgid ""
-"Flectar Mail found no way to set automatic replies on this account's server. "
+"Mail Fork found no way to set automatic replies on this account's server. "
 "Your provider's webmail may offer them."
 msgstr ""
-"Flectar Mail 未找到在此账户服务器上设置自动回复的方法。您的服务商网页邮箱可能"
+"Mail Fork 未找到在此账户服务器上设置自动回复的方法。您的服务商网页邮箱可能"
 "提供此功能。"
 
 #: ui/app.slint:993
@@ -3386,8 +3386,8 @@ msgid "Write the message to send."
 msgstr "请填写要发送的内容。"
 
 #: ui/app.slint:1002
-msgid "Allow Flectar Mail to change Gmail settings in your browser."
-msgstr "在浏览器中允许 Flectar Mail 更改 Gmail 设置。"
+msgid "Allow Mail Fork to change Gmail settings in your browser."
+msgstr "在浏览器中允许 Mail Fork 更改 Gmail 设置。"
 
 #: ui/app.slint:1003 ui/network.slint:207
 msgid "Saved."
@@ -3470,8 +3470,8 @@ msgstr "正在加载邮件…"
 #: ui/app.slint:1113 ui/components/workspace-navigation.slint:754
 #: ui/tray.slint:23 ui/tray.slint:24 ui/tray.slint:26
 #: ui/views/onboarding-view.slint:150
-msgid "Flectar Mail"
-msgstr "Flectar Mail"
+msgid "Mail Fork"
+msgstr "Mail Fork"
 
 #: ui/app.slint:1892 ui/app.slint:1905
 msgid "Global Labels (local only)"
@@ -3567,17 +3567,17 @@ msgstr "在您的筛选器之前运行自动回复？"
 
 #: ui/app.slint:3038
 msgid ""
-"The automatic replies script Flectar Mail keeps on your server was changed "
-"outside Flectar Mail."
+"The automatic replies script Mail Fork keeps on your server was changed "
+"outside Mail Fork."
 msgstr ""
-"Flectar Mail 保存在您服务器上的自动回复脚本已在 Flectar Mail 之外被更改。"
+"Mail Fork 保存在您服务器上的自动回复脚本已在 Mail Fork 之外被更改。"
 
 #: ui/app.slint:3039
 msgid ""
-"Your server runs this filter script of yours. Flectar Mail would run the "
+"Your server runs this filter script of yours. Mail Fork would run the "
 "automatic replies first, then your script, unchanged."
 msgstr ""
-"您的服务器运行着您自己的筛选器脚本。Flectar Mail 会先运行自动回复，然后原样运"
+"您的服务器运行着您自己的筛选器脚本。Mail Fork 会先运行自动回复，然后原样运"
 "行您的脚本。"
 
 #: ui/app.slint:3041
@@ -3601,8 +3601,8 @@ msgid "Mailbox startup failed"
 msgstr "邮箱启动失败"
 
 #: ui/app.slint:3283
-msgid "Flectar Mail could not open local storage"
-msgstr "Flectar Mail 无法打开本地存储"
+msgid "Mail Fork could not open local storage"
+msgstr "Mail Fork 无法打开本地存储"
 
 #: ui/app.slint:3296
 msgid "Diagnostic ID: {}"
@@ -3859,11 +3859,11 @@ msgstr ""
 #: ui/components/account-mail-preferences.slint:448
 msgid ""
 "Add an alias or another address your mail server lets you send from. The "
-"server decides when you send; Flectar Mail shows whether it accepted the "
+"server decides when you send; Mail Fork shows whether it accepted the "
 "last message."
 msgstr ""
 "添加您的邮件服务器允许使用的别名或其他发件地址。何时发送由服务器决定；"
-"Flectar Mail 会显示服务器是否接受了最近的邮件。"
+"Mail Fork 会显示服务器是否接受了最近的邮件。"
 
 #: ui/components/account-mail-preferences.slint:450
 #: ui/dialogs/settings-dialog.slint:5088 ui/views/onboarding-view.slint:342
@@ -4270,11 +4270,11 @@ msgstr "立即尝试"
 #: ui/components/agent-access-page.slint:67
 msgid ""
 "Let AI apps on this computer, such as a desktop assistant or a local model, "
-"read your mail through the Model Context Protocol (MCP). Flectar Mail runs "
+"read your mail through the Model Context Protocol (MCP). Mail Fork runs "
 "no AI itself."
 msgstr ""
 "允许此计算机上的 AI 应用（如桌面助手或本地模型）通过 Model Context Protocol"
-"（MCP）读取您的邮件。Flectar Mail 本身不运行 AI。"
+"（MCP）读取您的邮件。Mail Fork 本身不运行 AI。"
 
 #: ui/components/agent-access-page.slint:80
 msgid "Let AI agents read your mail"
@@ -4418,8 +4418,8 @@ msgid "App icon"
 msgstr "应用图标"
 
 #: ui/components/app-icon-picker.slint:105
-msgid "Used for the Dock and the menu bar while Flectar Mail is running."
-msgstr "在 Flectar Mail 运行时用于 Dock 和菜单栏。"
+msgid "Used for the Dock and the menu bar while Mail Fork is running."
+msgstr "在 Mail Fork 运行时用于 Dock 和菜单栏。"
 
 #: ui/components/app-icon-picker.slint:106
 msgid "Used for the taskbar, the window, and the system tray."
@@ -4435,10 +4435,10 @@ msgstr "用于主屏幕上的应用图标。"
 
 #: ui/components/app-icon-picker.slint:116
 msgid ""
-"The new icon appears after you leave Flectar Mail. Some launchers take a few "
+"The new icon appears after you leave Mail Fork. Some launchers take a few "
 "minutes to show it, and some remove the old icon from the home screen."
 msgstr ""
-"离开 Flectar Mail 后新图标才会显示。某些启动器需要几分钟才会显示它，还有些会"
+"离开 Mail Fork 后新图标才会显示。某些启动器需要几分钟才会显示它，还有些会"
 "从主屏幕移除旧图标。"
 
 #: ui/components/app-icon-picker.slint:117
@@ -4618,8 +4618,8 @@ msgid "Default calendar"
 msgstr "默认日历"
 
 #: ui/components/calendar.slint:577
-msgid "Created in Flectar Mail"
-msgstr "在 Flectar Mail 中创建"
+msgid "Created in Mail Fork"
+msgstr "在 Mail Fork 中创建"
 
 #: ui/components/calendar.slint:577
 msgid "Synced provider event"
@@ -5846,10 +5846,10 @@ msgstr "浏览器登录遇到问题？"
 
 #: ui/components/oauth-browser-help.slint:73
 msgid ""
-"Flectar Mail could not reach the system browser from this app environment. "
+"Mail Fork could not reach the system browser from this app environment. "
 "Open the link again or copy it into a browser on this device."
 msgstr ""
-"Flectar Mail 无法从此应用环境访问系统浏览器。请重新打开链接，或将其复制到此设"
+"Mail Fork 无法从此应用环境访问系统浏览器。请重新打开链接，或将其复制到此设"
 "备上的浏览器中。"
 
 #: ui/components/oauth-browser-help.slint:73
@@ -6231,119 +6231,119 @@ msgstr ""
 "止。"
 
 #: ui/components/rule-editor.slint:472
-msgid "Runs on the server, so it works while Flectar Mail is closed."
-msgstr "在服务器上运行，因此 Flectar Mail 关闭时也能生效。"
+msgid "Runs on the server, so it works while Mail Fork is closed."
+msgstr "在服务器上运行，因此 Mail Fork 关闭时也能生效。"
 
 #: ui/components/rule-editor.slint:473
 msgid ""
-"Runs on the server for some of its accounts, and while Flectar Mail is open "
+"Runs on the server for some of its accounts, and while Mail Fork is open "
 "for the others."
-msgstr "对其部分账户在服务器上运行，对其余账户则需 Flectar Mail 处于打开状态。"
+msgstr "对其部分账户在服务器上运行，对其余账户则需 Mail Fork 处于打开状态。"
 
 #: ui/components/rule-editor.slint:474
 msgid ""
-"Runs while Flectar Mail is open, as the server can't look for patterns the "
-"way Flectar Mail does."
+"Runs while Mail Fork is open, as the server can't look for patterns the "
+"way Mail Fork does."
 msgstr ""
-"需在 Flectar Mail 打开时运行，因为服务器无法像 Flectar Mail 那样查找模式。"
+"需在 Mail Fork 打开时运行，因为服务器无法像 Mail Fork 那样查找模式。"
 
 #: ui/components/rule-editor.slint:475
 msgid ""
-"Runs while Flectar Mail is open, as the server can't tell attachments the "
-"way Flectar Mail does."
+"Runs while Mail Fork is open, as the server can't tell attachments the "
+"way Mail Fork does."
 msgstr ""
-"需在 Flectar Mail 打开时运行，因为服务器无法像 Flectar Mail 那样识别附件。"
+"需在 Mail Fork 打开时运行，因为服务器无法像 Mail Fork 那样识别附件。"
 
 #: ui/components/rule-editor.slint:476
 msgid ""
-"Runs while Flectar Mail is open, as the server can't ignore the case of this "
+"Runs while Mail Fork is open, as the server can't ignore the case of this "
 "text."
-msgstr "需在 Flectar Mail 打开时运行，因为服务器无法忽略此文本的大小写。"
+msgstr "需在 Mail Fork 打开时运行，因为服务器无法忽略此文本的大小写。"
 
 #: ui/components/rule-editor.slint:477
 msgid ""
-"Runs while Flectar Mail is open, as the server can't compare names. To "
+"Runs while Mail Fork is open, as the server can't compare names. To "
 "compare addresses there, include the @, as in @example.com."
 msgstr ""
-"需在 Flectar Mail 打开时运行，因为服务器无法比较名称。若要在服务器上比较地"
+"需在 Mail Fork 打开时运行，因为服务器无法比较名称。若要在服务器上比较地"
 "址，请包含 @，例如 @example.com。"
 
 #: ui/components/rule-editor.slint:478
 msgid ""
-"Runs while Flectar Mail is open, as the server can't file mail into one of "
+"Runs while Mail Fork is open, as the server can't file mail into one of "
 "its folders."
-msgstr "需在 Flectar Mail 打开时运行，因为服务器无法将邮件归入其文件夹。"
+msgstr "需在 Mail Fork 打开时运行，因为服务器无法将邮件归入其文件夹。"
 
 #: ui/components/rule-editor.slint:479
 msgid ""
-"Runs while Flectar Mail is open, as the server can't keep one of its labels."
-msgstr "需在 Flectar Mail 打开时运行，因为服务器无法应用其标签。"
+"Runs while Mail Fork is open, as the server can't keep one of its labels."
+msgstr "需在 Mail Fork 打开时运行，因为服务器无法应用其标签。"
 
 #: ui/components/rule-editor.slint:480
-msgid "Runs while Flectar Mail is open, as the server can't do all it asks."
-msgstr "需在 Flectar Mail 打开时运行，因为服务器无法完成其全部要求。"
+msgid "Runs while Mail Fork is open, as the server can't do all it asks."
+msgstr "需在 Mail Fork 打开时运行，因为服务器无法完成其全部要求。"
 
 #: ui/components/rule-editor.slint:481
 msgid ""
-"Runs while Flectar Mail is open, as a rule above it does, and the server "
+"Runs while Mail Fork is open, as a rule above it does, and the server "
 "runs its rules first."
 msgstr ""
-"需在 Flectar Mail 打开时运行（与上方的规则一样），且服务器会先运行其自身的规"
+"需在 Mail Fork 打开时运行（与上方的规则一样），且服务器会先运行其自身的规"
 "则。"
 
 #: ui/components/rule-editor.slint:482
 #, fuzzy
 #| msgid ""
-#| "Runs while Flectar Mail is open, as the server can't tell attachments the "
-#| "way Flectar Mail does."
+#| "Runs while Mail Fork is open, as the server can't tell attachments the "
+#| "way Mail Fork does."
 msgid ""
-"Runs while Flectar Mail is open, as the server doesn't compare text the way "
-"Flectar Mail does."
+"Runs while Mail Fork is open, as the server doesn't compare text the way "
+"Mail Fork does."
 msgstr ""
-"需在 Flectar Mail 打开时运行，因为服务器无法像 Flectar Mail 那样识别附件。"
+"需在 Mail Fork 打开时运行，因为服务器无法像 Mail Fork 那样识别附件。"
 
 #: ui/components/rule-editor.slint:483
 #, fuzzy
 #| msgid ""
-#| "Runs while Flectar Mail is open, as the server can't file mail into one "
+#| "Runs while Mail Fork is open, as the server can't file mail into one "
 #| "of its folders."
 msgid ""
-"Runs while Flectar Mail is open, as the server only compares whole addresses "
+"Runs while Mail Fork is open, as the server only compares whole addresses "
 "in From, or in To or Cc."
-msgstr "需在 Flectar Mail 打开时运行，因为服务器无法将邮件归入其文件夹。"
+msgstr "需在 Mail Fork 打开时运行，因为服务器无法将邮件归入其文件夹。"
 
 #: ui/components/rule-editor.slint:484
 #, fuzzy
 #| msgid ""
-#| "Runs while Flectar Mail is open, as the server can't tell attachments the "
-#| "way Flectar Mail does."
+#| "Runs while Mail Fork is open, as the server can't tell attachments the "
+#| "way Mail Fork does."
 msgid ""
-"Runs while Flectar Mail is open, as the server can't combine its conditions "
-"the way Flectar Mail does."
+"Runs while Mail Fork is open, as the server can't combine its conditions "
+"the way Mail Fork does."
 msgstr ""
-"需在 Flectar Mail 打开时运行，因为服务器无法像 Flectar Mail 那样识别附件。"
+"需在 Mail Fork 打开时运行，因为服务器无法像 Mail Fork 那样识别附件。"
 
 #: ui/components/rule-editor.slint:485
 #, fuzzy
-#| msgid "Runs while Flectar Mail is open, as the server can't do all it asks."
+#| msgid "Runs while Mail Fork is open, as the server can't do all it asks."
 msgid ""
-"Runs while Flectar Mail is open, as the server measures message size another "
+"Runs while Mail Fork is open, as the server measures message size another "
 "way."
-msgstr "需在 Flectar Mail 打开时运行，因为服务器无法完成其全部要求。"
+msgstr "需在 Mail Fork 打开时运行，因为服务器无法完成其全部要求。"
 
 #: ui/components/rule-editor.slint:486
 #, fuzzy
 #| msgid ""
-#| "Runs while Flectar Mail is open, as the server can't file mail into one "
+#| "Runs while Mail Fork is open, as the server can't file mail into one "
 #| "of its folders."
 msgid ""
-"Runs while Flectar Mail is open, as the server would run it even after a "
+"Runs while Mail Fork is open, as the server would run it even after a "
 "rule above it files mail away or stops the rules."
-msgstr "需在 Flectar Mail 打开时运行，因为服务器无法将邮件归入其文件夹。"
+msgstr "需在 Mail Fork 打开时运行，因为服务器无法将邮件归入其文件夹。"
 
 #: ui/components/rule-editor.slint:487
-msgid "Runs while Flectar Mail is open."
-msgstr "需在 Flectar Mail 打开时运行。"
+msgid "Runs while Mail Fork is open."
+msgstr "需在 Mail Fork 打开时运行。"
 
 #: ui/components/rule-editor.slint:504
 msgid "Run on Inbox…"
@@ -6530,8 +6530,8 @@ msgid "Version {}"
 msgstr "版本 {}"
 
 #: ui/components/sidebar.slint:88
-msgid "Flectar Mail {} is out. Open its release page."
-msgstr "Flectar Mail {} 已发布。打开其发布页面。"
+msgid "Mail Fork {} is out. Open its release page."
+msgstr "Mail Fork {} 已发布。打开其发布页面。"
 
 #: ui/components/sidebar.slint:102
 msgid "Hide until the next version"
@@ -6899,8 +6899,8 @@ msgid "Accounts, sign-ins, signatures, profiles and preferences"
 msgstr "账户、登录凭据、签名、配置文件和偏好设置"
 
 #: ui/device-sync.slint:419 ui/dialogs/settings-dialog.slint:4307
-msgid "End-to-end encrypted: not even Flectar Mail can read it"
-msgstr "端到端加密：连 Flectar Mail 也无法读取"
+msgid "End-to-end encrypted: not even Mail Fork can read it"
+msgstr "端到端加密：连 Mail Fork 也无法读取"
 
 #: ui/device-sync.slint:446
 msgid "Subscribe"
@@ -6967,11 +6967,11 @@ msgstr "同步"
 msgid ""
 "Keep your accounts, preferences, templates, snoozes and reply reminders the "
 "same on all your devices, and let any of them send your scheduled emails. "
-"Everything is end-to-end encrypted, so not even Flectar Mail can read it. "
+"Everything is end-to-end encrypted, so not even Mail Fork can read it. "
 "Your mail, contacts and calendars keep syncing with your mail provider."
 msgstr ""
 "让您的账户、偏好设置、模板、延后和回复提醒在所有设备上保持一致，并允许任意设"
-"备发送您的定时邮件。所有内容均经端到端加密，连 Flectar Mail 也无法读取。您的"
+"备发送您的定时邮件。所有内容均经端到端加密，连 Mail Fork 也无法读取。您的"
 "邮件、联系人和日历仍与邮件服务商保持同步。"
 
 #: ui/device-sync.slint:634
@@ -7308,9 +7308,9 @@ msgstr "删除…"
 
 #: ui/device-sync.slint:1104
 msgid ""
-"Turn on camera access for Flectar Mail in your phone's settings to scan a QR "
+"Turn on camera access for Mail Fork in your phone's settings to scan a QR "
 "code."
-msgstr "请在手机设置中为 Flectar Mail 开启相机访问权限，以便扫描二维码。"
+msgstr "请在手机设置中为 Mail Fork 开启相机访问权限，以便扫描二维码。"
 
 #: ui/device-sync.slint:1105
 msgid "The QR code scanner didn't start. Try again, or use a code instead."
@@ -7368,10 +7368,10 @@ msgstr "Flectar Mail Sync 恢复代码"
 
 #: ui/device-sync.slint:1195
 msgid ""
-"On a new device, open Settings in Flectar Mail, then Sync, choose Recovery "
+"On a new device, open Settings in Mail Fork, then Sync, choose Recovery "
 "code and enter these 24 words in order."
 msgstr ""
-"在新设备上，打开 Flectar Mail 中的“设置”，然后进入“同步”，选择“恢复代码”，并"
+"在新设备上，打开 Mail Fork 中的“设置”，然后进入“同步”，选择“恢复代码”，并"
 "按顺序输入这 24 个单词。"
 
 #: ui/device-sync.slint:1196
@@ -7392,22 +7392,22 @@ msgid ""
 "If you lose all your devices, these 24 words bring everything back, signed "
 "in. Anyone who has them can read your mail and send as you, so write them "
 "down or save them somewhere only you can reach, such as a password manager. "
-"Flectar Mail cannot show them again."
+"Mail Fork cannot show them again."
 msgstr ""
 "如果您丢失了所有设备，这 24 个单词可以让一切恢复原状并保持登录。任何拥有它们"
 "的人都可以读取您的邮件并以您的身份发送邮件，因此请将它们写下来或保存在只有您"
-"能访问的地方，例如密码管理器。Flectar Mail 无法再次显示它们。"
+"能访问的地方，例如密码管理器。Mail Fork 无法再次显示它们。"
 
 #: ui/device-sync.slint:1205
 msgid ""
 "If you lose all your devices, these 24 words bring your sync back. Anyone "
 "who has them can read your synced setup, so write them down or save them "
-"somewhere only you can reach, such as a password manager. Flectar Mail "
+"somewhere only you can reach, such as a password manager. Mail Fork "
 "cannot show them again."
 msgstr ""
 "如果您丢失了所有设备，这 24 个单词可以恢复您的同步。任何拥有它们的人都可以读"
 "取您同步的配置，因此请将它们写下来或保存在只有您能访问的地方，例如密码管理"
-"器。Flectar Mail 无法再次显示它们。"
+"器。Mail Fork 无法再次显示它们。"
 
 #: ui/device-sync.slint:1225
 msgid "Copied"
@@ -7446,10 +7446,10 @@ msgstr "正在获取代码…"
 
 #: ui/device-sync.slint:1301
 msgid ""
-"On your phone or other device, open Flectar Mail, go to Settings → Sync → "
+"On your phone or other device, open Mail Fork, go to Settings → Sync → "
 "Connect this device, and scan this code."
 msgstr ""
-"在手机或其他设备上，打开 Flectar Mail，前往“设置”→“同步”→“连接此设备”，然后扫"
+"在手机或其他设备上，打开 Mail Fork，前往“设置”→“同步”→“连接此设备”，然后扫"
 "描此二维码。"
 
 #: ui/device-sync.slint:1308
@@ -7458,10 +7458,10 @@ msgstr "用于添加设备的二维码"
 
 #: ui/device-sync.slint:1311
 msgid ""
-"On your other device, open Flectar Mail and choose Enter code, on the "
+"On your other device, open Mail Fork and choose Enter code, on the "
 "welcome screen or in Settings → Sync → Connect this device. Then type:"
 msgstr ""
-"在您的其他设备上打开 Flectar Mail，在欢迎页面或“设置”→“同步”→“连接此设备”中选"
+"在您的其他设备上打开 Mail Fork，在欢迎页面或“设置”→“同步”→“连接此设备”中选"
 "择“输入代码”，然后输入："
 
 #: ui/device-sync.slint:1332
@@ -7872,8 +7872,8 @@ msgid "No incoming mail server is configured."
 msgstr "未配置收件服务器。"
 
 #: ui/dialogs/import-dialog.slint:133
-msgid "The incoming server {} uses a protocol Flectar Mail does not support."
-msgstr "收件服务器 {} 使用了 Flectar Mail 不支持的协议。"
+msgid "The incoming server {} uses a protocol Mail Fork does not support."
+msgstr "收件服务器 {} 使用了 Mail Fork 不支持的协议。"
 
 #: ui/dialogs/import-dialog.slint:134
 msgid ""
@@ -7881,8 +7881,8 @@ msgid ""
 msgstr "未配置发件邮件服务器，因此此账户仅接收邮件。"
 
 #: ui/dialogs/import-dialog.slint:135
-msgid "The outgoing server {} uses a protocol Flectar Mail does not support."
-msgstr "发件服务器 {} 使用了 Flectar Mail 不支持的协议。"
+msgid "The outgoing server {} uses a protocol Mail Fork does not support."
+msgstr "发件服务器 {} 使用了 Mail Fork 不支持的协议。"
 
 #: ui/dialogs/import-dialog.slint:136
 msgid ""
@@ -7898,40 +7898,40 @@ msgstr "发送服务器 {} 未加密，您的密码和邮件将以未受保护�
 
 #: ui/dialogs/import-dialog.slint:138
 msgid ""
-"{} keeps your password off its unencrypted connection, but Flectar Mail "
+"{} keeps your password off its unencrypted connection, but Mail Fork "
 "would send it in the clear. Turn on SSL/TLS or STARTTLS for this server "
 "first."
 msgstr ""
-"{} 不会在其未加密的连接上传输您的密码，但 Flectar Mail 会以明文发送它。请先为"
+"{} 不会在其未加密的连接上传输您的密码，但 Mail Fork 会以明文发送它。请先为"
 "此服务器开启 SSL/TLS 或 STARTTLS。"
 
 #: ui/dialogs/import-dialog.slint:140
 msgid ""
-"The incoming server connects without signing in, which Flectar Mail does not "
+"The incoming server connects without signing in, which Mail Fork does not "
 "support."
-msgstr "收件服务器无需登录即可连接，Flectar Mail 不支持这种方式。"
+msgstr "收件服务器无需登录即可连接，Mail Fork 不支持这种方式。"
 
 #: ui/dialogs/import-dialog.slint:141
 msgid ""
-"The incoming server signs in with a client certificate, which Flectar Mail "
+"The incoming server signs in with a client certificate, which Mail Fork "
 "does not support."
-msgstr "收件服务器使用客户端证书登录，Flectar Mail 不支持该方式。"
+msgstr "收件服务器使用客户端证书登录，Mail Fork 不支持该方式。"
 
 #: ui/dialogs/import-dialog.slint:142
 msgid ""
-"The incoming server signs in with {}, which Flectar Mail does not support."
-msgstr "收件服务器使用 {} 登录，Flectar Mail 不支持该方式。"
+"The incoming server signs in with {}, which Mail Fork does not support."
+msgstr "收件服务器使用 {} 登录，Mail Fork 不支持该方式。"
 
 #: ui/dialogs/import-dialog.slint:143
 msgid ""
-"The outgoing server signs in with a client certificate, which Flectar Mail "
+"The outgoing server signs in with a client certificate, which Mail Fork "
 "does not support."
-msgstr "发件服务器使用客户端证书登录，Flectar Mail 不支持该方式。"
+msgstr "发件服务器使用客户端证书登录，Mail Fork 不支持该方式。"
 
 #: ui/dialogs/import-dialog.slint:144
 msgid ""
-"The outgoing server signs in with {}, which Flectar Mail does not support."
-msgstr "发件服务器使用 {} 登录，Flectar Mail 不支持该方式。"
+"The outgoing server signs in with {}, which Mail Fork does not support."
+msgstr "发件服务器使用 {} 登录，Mail Fork 不支持该方式。"
 
 #: ui/dialogs/import-dialog.slint:145
 msgid ""
@@ -7975,8 +7975,8 @@ msgstr "该账户以 {} 登录，这不是电子邮件地址。请改用其自�
 
 #: ui/dialogs/import-dialog.slint:153
 msgid ""
-"Flectar Mail cannot use browser sign-in for {}. Sign in with an app password."
-msgstr "Flectar Mail 无法为 {} 使用浏览器登录。请使用应用专用密码登录。"
+"Mail Fork cannot use browser sign-in for {}. Sign in with an app password."
+msgstr "Mail Fork 无法为 {} 使用浏览器登录。请使用应用专用密码登录。"
 
 #: ui/dialogs/import-dialog.slint:154
 msgid "The provider's standard outgoing server replaces {}."
@@ -8041,11 +8041,11 @@ msgstr "设置文件过大。"
 #: ui/dialogs/import-dialog.slint:170
 msgid ""
 "This is not a supported settings export or mail file. Choose a .k9s file, a "
-"Thunderbird profile export or prefs.js, a Flectar Mail backup, or mail saved "
+"Thunderbird profile export or prefs.js, a Mail Fork backup, or mail saved "
 "as .mbox or .eml files."
 msgstr ""
 "这不是受支持的设置导出文件或邮件文件。请选择 .k9s 文件、Thunderbird 配置文件"
-"导出或 prefs.js、Flectar Mail 备份，或保存为 .mbox 或 .eml 的邮件。"
+"导出或 prefs.js、Mail Fork 备份，或保存为 .mbox 或 .eml 的邮件。"
 
 #: ui/dialogs/import-dialog.slint:171
 msgid "The file is damaged: {}"
@@ -8207,10 +8207,10 @@ msgstr "导入完成"
 #: ui/dialogs/import-dialog.slint:492
 msgid ""
 "Bring your accounts from Thunderbird, Thunderbird for Android, K-9 Mail, or "
-"a Flectar Mail backup, and mail from Thunderbird or saved mail files. "
+"a Mail Fork backup, and mail from Thunderbird or saved mail files. "
 "Passwords are never imported: you sign in to each account afterward."
 msgstr ""
-"您的账户可从 Thunderbird（桌面版和 Android 版）、K-9 Mail 或 Flectar Mail 备"
+"您的账户可从 Thunderbird（桌面版和 Android 版）、K-9 Mail 或 Mail Fork 备"
 "份导入，邮件可从 Thunderbird 或已保存的邮件文件导入。密码不会被导入：您需要在"
 "导入后逐个登录账户。"
 
@@ -8229,22 +8229,22 @@ msgstr "{}（默认配置文件）"
 #: ui/dialogs/import-dialog.slint:575
 msgid ""
 "Supported: Thunderbird for Android and K-9 Mail settings (.k9s), Thunderbird "
-"profile exports (.zip), profile folders and prefs.js, Flectar Mail backups "
+"profile exports (.zip), profile folders and prefs.js, Mail Fork backups "
 "(.json), and mail saved as .mbox or .eml files, in maildir folders, or in "
 "ZIP archives of them."
 msgstr ""
 "支持：Thunderbird for Android 和 K-9 Mail 设置（.k9s）、Thunderbird 配置文件"
-"导出（.zip）、配置文件夹和 prefs.js、Flectar Mail 备份（.json），以及保存"
+"导出（.zip）、配置文件夹和 prefs.js、Mail Fork 备份（.json），以及保存"
 "为 .mbox 或 .eml 的邮件、maildir 文件夹中的邮件，或它们的 ZIP 压缩包。"
 
 #: ui/dialogs/import-dialog.slint:576
 msgid ""
 "Supported: Thunderbird for Android and K-9 Mail settings (.k9s), Thunderbird "
-"profile exports (.zip) and prefs.js, Flectar Mail backups (.json), and mail "
+"profile exports (.zip) and prefs.js, Mail Fork backups (.json), and mail "
 "saved as .mbox or .eml files or in ZIP archives of them."
 msgstr ""
 "支持：Thunderbird for Android 和 K-9 Mail 设置（.k9s）、Thunderbird 配置文件"
-"导出（.zip）和 prefs.js、Flectar Mail 备份（.json），以及保存为 .mbox "
+"导出（.zip）和 prefs.js、Mail Fork 备份（.json），以及保存为 .mbox "
 "或 .eml 的邮件或它们的 ZIP 压缩包。"
 
 #: ui/dialogs/import-dialog.slint:589
@@ -8275,8 +8275,8 @@ msgid "From Thunderbird. Existing accounts are never changed."
 msgstr "来自 Thunderbird。现有账户不会被更改。"
 
 #: ui/dialogs/import-dialog.slint:688
-msgid "Already in Flectar Mail"
-msgstr "已在 Flectar Mail 中"
+msgid "Already in Mail Fork"
+msgstr "已在 Mail Fork 中"
 
 #: ui/dialogs/import-dialog.slint:689
 msgid "Cannot be imported"
@@ -8331,10 +8331,10 @@ msgid "No accounts were imported."
 msgstr "未导入任何账户。"
 
 #: ui/dialogs/import-dialog.slint:762
-msgid "One account was already in Flectar Mail and was left unchanged."
+msgid "One account was already in Mail Fork and was left unchanged."
 msgid_plural ""
-"{n} accounts were already in Flectar Mail and were left unchanged."
-msgstr[0] "有 {n} 个账户已在 Flectar Mail 中，未作更改。"
+"{n} accounts were already in Mail Fork and were left unchanged."
+msgstr[0] "有 {n} 个账户已在 Mail Fork 中，未作更改。"
 
 #: ui/dialogs/import-dialog.slint:768
 msgid ""
@@ -8582,10 +8582,10 @@ msgstr "关于邮件渲染"
 
 #: ui/dialogs/rendering-info-dialog.slint:137
 msgid ""
-"Flectar Mail uses a completely new email renderer built in Rust. It is still "
+"Mail Fork uses a completely new email renderer built in Rust. It is still "
 "in its early stages, so some emails may not render correctly."
 msgstr ""
-"Flectar Mail 使用全新的 Rust 邮件渲染器。该渲染器仍处于早期阶段，部分邮件可能"
+"Mail Fork 使用全新的 Rust 邮件渲染器。该渲染器仍处于早期阶段，部分邮件可能"
 "无法正确显示。"
 
 #: ui/dialogs/rendering-info-dialog.slint:155
@@ -8649,8 +8649,8 @@ msgid "Calculating local storage…"
 msgstr "正在计算本地存储…"
 
 #: ui/dialogs/settings-dialog.slint:210
-msgid "{} used by Flectar Mail"
-msgstr "Flectar Mail 已占用 {}"
+msgid "{} used by Mail Fork"
+msgstr "Mail Fork 已占用 {}"
 
 #: ui/dialogs/settings-dialog.slint:211
 msgid "Storage usage could not be calculated. Try again."
@@ -8957,15 +8957,15 @@ msgid "24-hour"
 msgstr "24 小时制"
 
 #: ui/dialogs/settings-dialog.slint:926
-msgid "Notifications from Flectar Mail are turned off in your system settings."
-msgstr "系统设置中已关闭来自 Flectar Mail 的通知。"
+msgid "Notifications from Mail Fork are turned off in your system settings."
+msgstr "系统设置中已关闭来自 Mail Fork 的通知。"
 
 #: ui/dialogs/settings-dialog.slint:928
 msgid ""
-"macOS doesn't allow notifications from Flectar Mail where it is now. Move it "
+"macOS doesn't allow notifications from Mail Fork where it is now. Move it "
 "to the Applications folder, then open it again."
 msgstr ""
-"macOS 不允许通知来自当前位置的 Flectar Mail。请将其移至“应用程序”文件夹，然后"
+"macOS 不允许通知来自当前位置的 Mail Fork。请将其移至“应用程序”文件夹，然后"
 "重新打开。"
 
 #: ui/dialogs/settings-dialog.slint:929
@@ -8983,63 +8983,63 @@ msgid "New mail notifications"
 msgstr "新邮件通知"
 
 #: ui/dialogs/settings-dialog.slint:940
-msgid "Flectar Mail {} is out."
-msgstr "Flectar Mail {} 已发布。"
+msgid "Mail Fork {} is out."
+msgstr "Mail Fork {} 已发布。"
 
 #: ui/dialogs/settings-dialog.slint:941
 msgid "Checking for a new version…"
 msgstr "正在检查新版本…"
 
 #: ui/dialogs/settings-dialog.slint:942
-msgid "GitHub couldn't be reached. Flectar Mail tries again later."
-msgstr "无法访问 GitHub。Flectar Mail 稍后会重试。"
+msgid "GitHub couldn't be reached. Mail Fork tries again later."
+msgstr "无法访问 GitHub。Mail Fork 稍后会重试。"
 
 #: ui/dialogs/settings-dialog.slint:943
-msgid "Flectar Mail is up to date."
-msgstr "Flectar Mail 已是最新版本。"
+msgid "Mail Fork is up to date."
+msgstr "Mail Fork 已是最新版本。"
 
 #: ui/dialogs/settings-dialog.slint:944
-msgid "Flectar Mail checks soon after it starts."
-msgstr "Flectar Mail 会在启动后不久进行检查。"
+msgid "Mail Fork checks soon after it starts."
+msgstr "Mail Fork 会在启动后不久进行检查。"
 
 #: ui/dialogs/settings-dialog.slint:949
 msgid ""
-"Android restricts Flectar Mail in the background, so new mail shows up only "
+"Android restricts Mail Fork in the background, so new mail shows up only "
 "while the app is open."
 msgstr ""
-"Android 会限制 Flectar Mail 的后台活动，因此只有应用打开时才会显示新邮件。"
+"Android 会限制 Mail Fork 的后台活动，因此只有应用打开时才会显示新邮件。"
 
 #: ui/dialogs/settings-dialog.slint:951
 msgid ""
-"Battery Saver pauses checking for new mail while Flectar Mail is in the "
+"Battery Saver pauses checking for new mail while Mail Fork is in the "
 "background."
-msgstr "省电模式会在 Flectar Mail 处于后台时暂停检查新邮件。"
+msgstr "省电模式会在 Mail Fork 处于后台时暂停检查新邮件。"
 
 #: ui/dialogs/settings-dialog.slint:952
 msgid ""
-"Flectar Mail checks for new mail about every 15 minutes in the background, "
+"Mail Fork checks for new mail about every 15 minutes in the background, "
 "and less often while your phone is idle."
 msgstr ""
-"Flectar Mail 在后台大约每 15 分钟检查一次新邮件，手机空闲时检查频率会更低。"
+"Mail Fork 在后台大约每 15 分钟检查一次新邮件，手机空闲时检查频率会更低。"
 
 #: ui/dialogs/settings-dialog.slint:954
 msgid ""
-"Background App Refresh is off for Flectar Mail, so new mail shows up only "
+"Background App Refresh is off for Mail Fork, so new mail shows up only "
 "while the app is open."
-msgstr "Flectar Mail 的后台应用刷新已关闭，因此只有应用打开时才会显示新邮件。"
+msgstr "Mail Fork 的后台应用刷新已关闭，因此只有应用打开时才会显示新邮件。"
 
 #: ui/dialogs/settings-dialog.slint:956
 msgid ""
-"Low Power Mode pauses checking for new mail while Flectar Mail is in the "
+"Low Power Mode pauses checking for new mail while Mail Fork is in the "
 "background."
-msgstr "低电量模式会在 Flectar Mail 处于后台时暂停检查新邮件。"
+msgstr "低电量模式会在 Mail Fork 处于后台时暂停检查新邮件。"
 
 #: ui/dialogs/settings-dialog.slint:957
 msgid ""
-"iOS decides how often Flectar Mail checks for new mail in the background, so "
+"iOS decides how often Mail Fork checks for new mail in the background, so "
 "notifications can arrive late."
 msgstr ""
-"iOS 会决定 Flectar Mail 在后台检查新邮件的频率，因此通知可能会延迟到达。"
+"iOS 会决定 Mail Fork 在后台检查新邮件的频率，因此通知可能会延迟到达。"
 
 #: ui/dialogs/settings-dialog.slint:993
 msgid ""
@@ -9396,8 +9396,8 @@ msgid "Follow your device language when a translation is available."
 msgstr "有可用翻译时跟随设备语言。"
 
 #: ui/dialogs/settings-dialog.slint:1778
-msgid "Choose the language used throughout Flectar Mail."
-msgstr "选择 Flectar Mail 整体界面使用的语言。"
+msgid "Choose the language used throughout Mail Fork."
+msgstr "选择 Mail Fork 整体界面使用的语言。"
 
 #: ui/dialogs/settings-dialog.slint:1788
 msgid "Time format"
@@ -9646,32 +9646,32 @@ msgid "Keep running in the background"
 msgstr "在后台保持运行"
 
 #: ui/dialogs/settings-dialog.slint:2119
-msgid "Closing the window hides Flectar Mail while mail continues syncing."
-msgstr "关闭窗口会隐藏 Flectar Mail，邮件仍在后台同步。"
+msgid "Closing the window hides Mail Fork while mail continues syncing."
+msgstr "关闭窗口会隐藏 Mail Fork，邮件仍在后台同步。"
 
 #: ui/dialogs/settings-dialog.slint:2120
 msgid "Disabled by default; Quit from the tray menu stops the app."
 msgstr "默认关闭；从托盘菜单选择“退出”可停止应用。"
 
 #: ui/dialogs/settings-dialog.slint:2120
-msgid "Disabled by default; open Flectar Mail again to bring its window back."
-msgstr "默认关闭；重新打开 Flectar Mail 即可恢复窗口。"
+msgid "Disabled by default; open Mail Fork again to bring its window back."
+msgstr "默认关闭；重新打开 Mail Fork 即可恢复窗口。"
 
 #: ui/dialogs/settings-dialog.slint:2146
 msgid "Start automatically"
 msgstr "自动启动"
 
 #: ui/dialogs/settings-dialog.slint:2147
-msgid "Opens Flectar Mail when you sign in."
-msgstr "登录时打开 Flectar Mail。"
+msgid "Opens Mail Fork when you sign in."
+msgstr "登录时打开 Mail Fork。"
 
 #: ui/dialogs/settings-dialog.slint:2147
-msgid "Starts Flectar Mail in the system tray when you sign in."
-msgstr "登录时在系统托盘中启动 Flectar Mail。"
+msgid "Starts Mail Fork in the system tray when you sign in."
+msgstr "登录时在系统托盘中启动 Mail Fork。"
 
 #: ui/dialogs/settings-dialog.slint:2147
-msgid "Starts Flectar Mail in the background when you sign in."
-msgstr "登录时在后台启动 Flectar Mail。"
+msgid "Starts Mail Fork in the background when you sign in."
+msgstr "登录时在后台启动 Mail Fork。"
 
 #: ui/dialogs/settings-dialog.slint:2148
 msgid "Disabled by default; also listed in your system's startup apps."
@@ -9682,32 +9682,32 @@ msgid "Default email app"
 msgstr "默认电子邮件应用"
 
 #: ui/dialogs/settings-dialog.slint:2177
-msgid "Email links in browsers and other apps open in Flectar Mail."
-msgstr "浏览器和其他应用中的电子邮件链接会在 Flectar Mail 中打开。"
+msgid "Email links in browsers and other apps open in Mail Fork."
+msgstr "浏览器和其他应用中的电子邮件链接会在 Mail Fork 中打开。"
 
 #: ui/dialogs/settings-dialog.slint:2178
 msgid ""
-"To open email links from browsers and other apps here, choose Flectar Mail "
+"To open email links from browsers and other apps here, choose Mail Fork "
 "for email in your system's default apps."
 msgstr ""
 "要在此处打开来自浏览器和其他应用的电子邮件链接，请在系统的默认应用中选择 "
-"Flectar Mail 作为电子邮件应用。"
+"Mail Fork 作为电子邮件应用。"
 
 #: ui/dialogs/settings-dialog.slint:2179
 msgid ""
-"Add Flectar Mail to your applications menu to open email links from browsers "
+"Add Mail Fork to your applications menu to open email links from browsers "
 "and other apps here."
 msgstr ""
-"请将 Flectar Mail 添加到您的应用菜单，以便在此处打开来自浏览器和其他应用的电"
+"请将 Mail Fork 添加到您的应用菜单，以便在此处打开来自浏览器和其他应用的电"
 "子邮件链接。"
 
 #: ui/dialogs/settings-dialog.slint:2180
-msgid "Open email links from browsers and other apps in Flectar Mail."
-msgstr "在 Flectar Mail 中打开来自浏览器和其他应用的电子邮件链接。"
+msgid "Open email links from browsers and other apps in Mail Fork."
+msgstr "在 Mail Fork 中打开来自浏览器和其他应用的电子邮件链接。"
 
 #: ui/dialogs/settings-dialog.slint:2187
-msgid "Opens Default apps in Windows Settings, where you choose Flectar Mail."
-msgstr "打开 Windows 设置中的“默认应用”，在那里选择 Flectar Mail。"
+msgid "Opens Default apps in Windows Settings, where you choose Mail Fork."
+msgstr "打开 Windows 设置中的“默认应用”，在那里选择 Mail Fork。"
 
 #: ui/dialogs/settings-dialog.slint:2188
 msgid "macOS asks you to confirm the change."
@@ -9753,8 +9753,8 @@ msgid "Renderer"
 msgstr "渲染器"
 
 #: ui/dialogs/settings-dialog.slint:2293
-msgid "Changes take effect after restarting Flectar Mail."
-msgstr "更改将在重启 Flectar Mail 后生效。"
+msgid "Changes take effect after restarting Mail Fork."
+msgstr "更改将在重启 Mail Fork 后生效。"
 
 #: ui/dialogs/settings-dialog.slint:2293
 msgid "GPU mode is unavailable in this build."
@@ -9870,10 +9870,10 @@ msgstr "已屏蔽的发件人"
 
 #: ui/dialogs/settings-dialog.slint:2559
 msgid ""
-"Their mail goes to Spam when Flectar Mail receives it. Block a sender from "
+"Their mail goes to Spam when Mail Fork receives it. Block a sender from "
 "the menu of one of their messages."
 msgstr ""
-"Flectar Mail 收到他们的邮件时会将其归入垃圾邮件。可从他们任一邮件的菜单中进行"
+"Mail Fork 收到他们的邮件时会将其归入垃圾邮件。可从他们任一邮件的菜单中进行"
 "屏蔽。"
 
 #: ui/dialogs/settings-dialog.slint:2565
@@ -9892,27 +9892,27 @@ msgstr "取消屏蔽 {}"
 msgid ""
 "Rules sort new mail as it arrives in an Inbox, trying them from the top. "
 "Where the server can run a rule, it does, so the rule works while Flectar "
-"Mail is closed. Other rules run while Flectar Mail is open."
+"Mail is closed. Other rules run while Mail Fork is open."
 msgstr ""
 "规则在邮件到达收件箱时对其进行排序，按从上到下的顺序依次尝试。服务器能运行的"
-"规则会在服务器上运行，因此即使 Flectar Mail 关闭也能生效。其他规则则需在 "
-"Flectar Mail 打开时运行。"
+"规则会在服务器上运行，因此即使 Mail Fork 关闭也能生效。其他规则则需在 "
+"Mail Fork 打开时运行。"
 
 #: ui/dialogs/settings-dialog.slint:2695
 msgid ""
-"The server for {} runs your filter script “{}”. Flectar Mail can run its "
-"rules there too, before that script, so they work while Flectar Mail is "
+"The server for {} runs your filter script “{}”. Mail Fork can run its "
+"rules there too, before that script, so they work while Mail Fork is "
 "closed."
 msgstr ""
-"{} 的服务器运行着您的筛选器脚本“{}”。Flectar Mail 也可以在该服务器上运行其规"
-"则，且先于该脚本执行，因此即使 Flectar Mail 关闭也能生效。"
+"{} 的服务器运行着您的筛选器脚本“{}”。Mail Fork 也可以在该服务器上运行其规"
+"则，且先于该脚本执行，因此即使 Mail Fork 关闭也能生效。"
 
 #: ui/dialogs/settings-dialog.slint:2696
 msgid ""
 "The server for {} runs rules saved on another device, so the rules here run "
-"while Flectar Mail is open."
+"while Mail Fork is open."
 msgstr ""
-"{} 的服务器运行着保存在其他设备上的规则，因此此处的规则需在 Flectar Mail 打开"
+"{} 的服务器运行着保存在其他设备上的规则，因此此处的规则需在 Mail Fork 打开"
 "时运行。"
 
 #: ui/dialogs/settings-dialog.slint:2697
@@ -9921,62 +9921,62 @@ msgstr "{} 的服务器运行着保存在其他设备上的规则。"
 
 #: ui/dialogs/settings-dialog.slint:2698
 msgid ""
-"The script Flectar Mail keeps on the server for {} was changed elsewhere, so "
-"the rules here run while Flectar Mail is open."
+"The script Mail Fork keeps on the server for {} was changed elsewhere, so "
+"the rules here run while Mail Fork is open."
 msgstr ""
-"Flectar Mail 保存在 {} 服务器上的脚本已在其他地方被更改，因此此处的规则需在 "
-"Flectar Mail 打开时运行。"
+"Mail Fork 保存在 {} 服务器上的脚本已在其他地方被更改，因此此处的规则需在 "
+"Mail Fork 打开时运行。"
 
 #: ui/dialogs/settings-dialog.slint:2699
 msgid ""
-"Gmail still runs filters Flectar Mail put there for {}. Google asks you to "
-"let Flectar Mail change Gmail settings again, so it can remove them."
+"Gmail still runs filters Mail Fork put there for {}. Google asks you to "
+"let Mail Fork change Gmail settings again, so it can remove them."
 msgstr ""
 
 #: ui/dialogs/settings-dialog.slint:2700
 msgid ""
-"Outlook still runs inbox rules Flectar Mail put there for {}. Microsoft asks "
-"you to let Flectar Mail change Outlook settings again, so it can remove them."
+"Outlook still runs inbox rules Mail Fork put there for {}. Microsoft asks "
+"you to let Mail Fork change Outlook settings again, so it can remove them."
 msgstr ""
 
 #: ui/dialogs/settings-dialog.slint:2701
 msgid ""
-"Gmail can run some of these rules for {}, so they work while Flectar Mail is "
-"closed. Google asks you to let Flectar Mail change Gmail settings first."
+"Gmail can run some of these rules for {}, so they work while Mail Fork is "
+"closed. Google asks you to let Mail Fork change Gmail settings first."
 msgstr ""
 
 #: ui/dialogs/settings-dialog.slint:2702
 msgid ""
-"Outlook can run some of these rules for {}, so they work while Flectar Mail "
-"is closed. Microsoft asks you to let Flectar Mail change Outlook settings "
+"Outlook can run some of these rules for {}, so they work while Mail Fork "
+"is closed. Microsoft asks you to let Mail Fork change Outlook settings "
 "and see your folders first."
 msgstr ""
 
 #: ui/dialogs/settings-dialog.slint:2703
 #, fuzzy
 #| msgid ""
-#| "The script Flectar Mail keeps on the server for {} was changed elsewhere, "
-#| "so the rules here run while Flectar Mail is open."
+#| "The script Mail Fork keeps on the server for {} was changed elsewhere, "
+#| "so the rules here run while Mail Fork is open."
 msgid ""
-"The rules Flectar Mail put on the server for {} were changed elsewhere, so "
-"the rules here run while Flectar Mail is open."
+"The rules Mail Fork put on the server for {} were changed elsewhere, so "
+"the rules here run while Mail Fork is open."
 msgstr ""
-"Flectar Mail 保存在 {} 服务器上的脚本已在其他地方被更改，因此此处的规则需在 "
-"Flectar Mail 打开时运行。"
+"Mail Fork 保存在 {} 服务器上的脚本已在其他地方被更改，因此此处的规则需在 "
+"Mail Fork 打开时运行。"
 
 #: ui/dialogs/settings-dialog.slint:2704
 #, fuzzy
 #| msgid ""
-#| "The script Flectar Mail keeps on the server for {} was changed elsewhere, "
-#| "so the rules here run while Flectar Mail is open."
-msgid "The rules Flectar Mail put on the server for {} were changed elsewhere."
+#| "The script Mail Fork keeps on the server for {} was changed elsewhere, "
+#| "so the rules here run while Mail Fork is open."
+msgid "The rules Mail Fork put on the server for {} were changed elsewhere."
 msgstr ""
-"Flectar Mail 保存在 {} 服务器上的脚本已在其他地方被更改，因此此处的规则需在 "
-"Flectar Mail 打开时运行。"
+"Mail Fork 保存在 {} 服务器上的脚本已在其他地方被更改，因此此处的规则需在 "
+"Mail Fork 打开时运行。"
 
 #: ui/dialogs/settings-dialog.slint:2705
 msgid ""
-"Your own Gmail filters for {} move some mail out of the Inbox. Flectar Mail "
+"Your own Gmail filters for {} move some mail out of the Inbox. Mail Fork "
 "can run its rules on Gmail too, so they work while it's closed, but Gmail "
 "would then run them on that mail as well."
 msgstr ""
@@ -9984,7 +9984,7 @@ msgstr ""
 #: ui/dialogs/settings-dialog.slint:2706
 msgid ""
 "Your own Outlook rules for {} move some mail without stopping the rules "
-"after them. Flectar Mail can run its rules on Outlook too, so they work "
+"after them. Mail Fork can run its rules on Outlook too, so they work "
 "while it's closed, but Outlook would then run them on that mail as well."
 msgstr ""
 
@@ -10075,10 +10075,10 @@ msgstr "邮件在垃圾邮件文件夹中达到该时限后将被彻底删除。
 
 #: ui/dialogs/settings-dialog.slint:2899
 msgid ""
-"Flectar Mail empties them while it's open, counting from when mail went into "
+"Mail Fork empties them while it's open, counting from when mail went into "
 "each folder. Gmail and Outlook.com empty both after 30 days themselves."
 msgstr ""
-"Flectar Mail 会在打开时清空这两个文件夹，从邮件进入各文件夹的时间起算。Gmail "
+"Mail Fork 会在打开时清空这两个文件夹，从邮件进入各文件夹的时间起算。Gmail "
 "和 Outlook.com 会在 30 天后自动清空这两者。"
 
 #: ui/dialogs/settings-dialog.slint:2920
@@ -10271,8 +10271,8 @@ msgid "Off while the account checks only when you ask."
 msgstr "当账户仅按需检查时关闭。"
 
 #: ui/dialogs/settings-dialog.slint:3491
-msgid "The server tells Flectar Mail of new mail as soon as it arrives."
-msgstr "新邮件一到，服务器就会通知 Flectar Mail。"
+msgid "The server tells Mail Fork of new mail as soon as it arrives."
+msgstr "新邮件一到，服务器就会通知 Mail Fork。"
 
 #: ui/dialogs/settings-dialog.slint:3504
 msgid "Server timeout"
@@ -10288,9 +10288,9 @@ msgstr "已发送邮件副本"
 
 #: ui/dialogs/settings-dialog.slint:3520
 msgid ""
-"Choose who saves sent mail. Use Flectar Mail if your server does not save a "
+"Choose who saves sent mail. Use Mail Fork if your server does not save a "
 "copy."
-msgstr "选择由谁保存已发送的邮件。如果服务器不保存副本，请使用 Flectar Mail。"
+msgstr "选择由谁保存已发送的邮件。如果服务器不保存副本，请使用 Mail Fork。"
 
 #: ui/dialogs/settings-dialog.slint:3521
 msgid "Provider default"
@@ -10301,8 +10301,8 @@ msgid "Server saves a copy"
 msgstr "由服务器保存副本"
 
 #: ui/dialogs/settings-dialog.slint:3521
-msgid "Flectar Mail saves a copy"
-msgstr "由 Flectar Mail 保存副本"
+msgid "Mail Fork saves a copy"
+msgstr "由 Mail Fork 保存副本"
 
 #: ui/dialogs/settings-dialog.slint:3536
 msgid "Subscribed folders only"
@@ -10331,8 +10331,8 @@ msgid "Keep mail on the server"
 msgstr "在服务器上保留邮件"
 
 #: ui/dialogs/settings-dialog.slint:3588
-msgid "Flectar Mail never removes mail from the server."
-msgstr "Flectar Mail 绝不会从服务器上移除邮件。"
+msgid "Mail Fork never removes mail from the server."
+msgstr "Mail Fork 绝不会从服务器上移除邮件。"
 
 #: ui/dialogs/settings-dialog.slint:3589
 msgid "Mail is removed after this time, or once deleted here."
@@ -10463,8 +10463,8 @@ msgstr "Outlook 公共桌面客户端使用 PKCE，无需客户端密钥。"
 
 #: ui/dialogs/settings-dialog.slint:3904
 msgid ""
-"See what Flectar Mail stores locally and manage the data on this device."
-msgstr "查看 Flectar Mail 在本地存储的内容，并管理本设备上的数据。"
+"See what Mail Fork stores locally and manage the data on this device."
+msgstr "查看 Mail Fork 在本地存储的内容，并管理本设备上的数据。"
 
 #: ui/dialogs/settings-dialog.slint:3930
 msgid ""
@@ -10562,8 +10562,8 @@ msgid "Delete everything"
 msgstr "全部删除"
 
 #: ui/dialogs/settings-dialog.slint:3993
-msgid "Choose how Flectar Mail gets your attention."
-msgstr "选择 Flectar Mail 提醒您的方式。"
+msgid "Choose how Mail Fork gets your attention."
+msgstr "选择 Mail Fork 提醒您的方式。"
 
 #: ui/dialogs/settings-dialog.slint:4037 ui/dialogs/settings-dialog.slint:4052
 #: ui/dialogs/settings-dialog.slint:4090
@@ -10702,15 +10702,15 @@ msgid "Go to last tab"
 msgstr "转到最后一个标签页"
 
 #: ui/dialogs/settings-dialog.slint:4183
-msgid "Quit Flectar Mail"
-msgstr "退出 Flectar Mail"
+msgid "Quit Mail Fork"
+msgstr "退出 Mail Fork"
 
 #: ui/dialogs/settings-dialog.slint:4260
 msgid ""
-"Optional paid services from Flectar. Flectar Mail stays free and works "
+"Optional paid services from Flectar. Mail Fork stays free and works "
 "without them."
 msgstr ""
-"来自 Flectar 的可选付费服务。Flectar Mail 保持免费，无需这些服务即可使用。"
+"来自 Flectar 的可选付费服务。Mail Fork 保持免费，无需这些服务即可使用。"
 
 #: ui/dialogs/settings-dialog.slint:4265
 msgid "Flectar account"
@@ -10790,8 +10790,8 @@ msgid "Create and manage mailboxes for your team"
 msgstr "为您的团队创建和管理邮箱"
 
 #: ui/dialogs/settings-dialog.slint:4331
-msgid "New mailboxes appear in Flectar Mail automatically"
-msgstr "新邮箱将自动出现在 Flectar Mail 中"
+msgid "New mailboxes appear in Mail Fork automatically"
+msgstr "新邮箱将自动出现在 Mail Fork 中"
 
 #: ui/dialogs/settings-dialog.slint:4333
 msgid "Billed per mailbox."
@@ -10802,12 +10802,12 @@ msgid "Plans and prices will be announced on flectar.com/mail."
 msgstr "套餐和价格将在 flectar.com/mail 上公布。"
 
 #: ui/dialogs/settings-dialog.slint:4363
-msgid "Flectar Mail, its makers, and its community."
-msgstr "Flectar Mail 及其开发者和社区。"
+msgid "Mail Fork, its makers, and its community."
+msgstr "Mail Fork 及其开发者和社区。"
 
 #: ui/dialogs/settings-dialog.slint:4379 ui/views/onboarding-view.slint:144
-msgid "Flectar Mail logo"
-msgstr "Flectar Mail 标志"
+msgid "Mail Fork logo"
+msgstr "Mail Fork 标志"
 
 #: ui/dialogs/settings-dialog.slint:4399
 msgid "A native mail client for a calm, private inbox."
@@ -10818,8 +10818,8 @@ msgid "Updates"
 msgstr "更新"
 
 #: ui/dialogs/settings-dialog.slint:4422
-msgid "Flectar Mail looks for new versions once a day."
-msgstr "Flectar Mail 每天查找一次新版本。"
+msgid "Mail Fork looks for new versions once a day."
+msgstr "Mail Fork 每天查找一次新版本。"
 
 #: ui/dialogs/settings-dialog.slint:4432
 msgid "Check for new versions"
@@ -10862,8 +10862,8 @@ msgid "Privacy"
 msgstr "隐私"
 
 #: ui/dialogs/settings-dialog.slint:4557
-msgid "How Flectar Mail handles your data."
-msgstr "Flectar Mail 如何处理您的数据。"
+msgid "How Mail Fork handles your data."
+msgstr "Mail Fork 如何处理您的数据。"
 
 #: ui/dialogs/settings-dialog.slint:4567
 msgid "Read it on flectar.com"
@@ -10871,10 +10871,10 @@ msgstr "在 flectar.com 上阅读"
 
 #: ui/dialogs/settings-dialog.slint:4579
 msgid ""
-"You agreed to this policy when you started Flectar Mail. Withdrawing consent "
+"You agreed to this policy when you started Mail Fork. Withdrawing consent "
 "closes the app until you agree again."
 msgstr ""
-"您在启动 Flectar Mail 时已同意此政策。撤回同意将关闭应用，直到您再次同意。"
+"您在启动 Mail Fork 时已同意此政策。撤回同意将关闭应用，直到您再次同意。"
 
 #: ui/dialogs/settings-dialog.slint:4587
 msgid "License"
@@ -10886,10 +10886,10 @@ msgstr "AGPL-3.0-only。"
 
 #: ui/dialogs/settings-dialog.slint:4587
 msgid ""
-"Flectar Mail is released under the GNU Affero General Public License v3.0 "
+"Mail Fork is released under the GNU Affero General Public License v3.0 "
 "only."
 msgstr ""
-"Flectar Mail 以 GNU Affero 通用公共许可证第 3 版（AGPL-3.0-only）发布。"
+"Mail Fork 以 GNU Affero 通用公共许可证第 3 版（AGPL-3.0-only）发布。"
 
 #: ui/dialogs/settings-dialog.slint:4593
 msgid "Third-party components retain their own licenses and notices."
@@ -11116,9 +11116,9 @@ msgstr "删除全部本地数据？"
 #: ui/dialogs/settings-dialog.slint:5462
 msgid ""
 "This removes every account, downloaded message, calendar, contact, "
-"preference, and credential stored by Flectar Mail on this device."
+"preference, and credential stored by Mail Fork on this device."
 msgstr ""
-"这将从此设备移除 Flectar Mail 存储的所有账户、已下载的邮件、日历、联系人、偏"
+"这将从此设备移除 Mail Fork 存储的所有账户、已下载的邮件、日历、联系人、偏"
 "好设置和凭据。"
 
 #: ui/dialogs/settings-dialog.slint:5464
@@ -11157,9 +11157,9 @@ msgstr "撤回隐私同意？"
 
 #: ui/dialogs/settings-dialog.slint:5488
 msgid ""
-"Flectar Mail will stop and show the privacy consent screen the next time you "
+"Mail Fork will stop and show the privacy consent screen the next time you "
 "open it."
-msgstr "下次打开时，Flectar Mail 将停止并显示隐私同意页面。"
+msgstr "下次打开时，Mail Fork 将停止并显示隐私同意页面。"
 
 #: ui/dialogs/settings-dialog.slint:5489
 msgid ""
@@ -11282,11 +11282,11 @@ msgstr "移除设备？"
 #: ui/dialogs/settings-dialog.slint:5680
 msgid ""
 "It may still be signed in to {}. If it's lost or not yours, change those "
-"passwords, and remove Flectar Mail's access in each account's security "
+"passwords, and remove Mail Fork's access in each account's security "
 "settings."
 msgstr ""
 "它可能仍处于 {} 的登录状态。如果它已丢失或不属于您，请更改这些密码，并在各账"
-"户的安全设置中移除 Flectar Mail 的访问权限。"
+"户的安全设置中移除 Mail Fork 的访问权限。"
 
 #: ui/dialogs/settings-dialog.slint:5697
 msgid ""
@@ -11328,12 +11328,12 @@ msgid "It can take a few days for the mail to stop."
 msgstr "邮件停止可能需要几天时间。"
 
 #: ui/dialogs/unsubscribe-dialog.slint:27
-msgid "Flectar Mail will ask {} to stop sending you this mail."
-msgstr "Flectar Mail 将请求 {} 停止向您发送这些邮件。"
+msgid "Mail Fork will ask {} to stop sending you this mail."
+msgstr "Mail Fork 将请求 {} 停止向您发送这些邮件。"
 
 #: ui/dialogs/unsubscribe-dialog.slint:28
-msgid "Flectar Mail will send an email asking the list to unsubscribe you."
-msgstr "Flectar Mail 将发送邮件请求邮件列表取消您的订阅。"
+msgid "Mail Fork will send an email asking the list to unsubscribe you."
+msgstr "Mail Fork 将发送邮件请求邮件列表取消您的订阅。"
 
 #: ui/dialogs/unsubscribe-dialog.slint:29
 msgid "{} takes unsubscribe requests on its website."
@@ -11450,10 +11450,10 @@ msgstr "请按 YYYY-MM-DD 格式输入日期和时间，例如 {}。"
 
 #: ui/folder-roles.slint:158
 msgid ""
-"Flectar Mail files mail in the folders your server marks for each purpose. "
+"Mail Fork files mail in the folders your server marks for each purpose. "
 "Choose others if those aren't right."
 msgstr ""
-"Flectar Mail 会将邮件归入服务器为各用途标记的文件夹。如果不对，可以选择其他文"
+"Mail Fork 会将邮件归入服务器为各用途标记的文件夹。如果不对，可以选择其他文"
 "件夹。"
 
 #: ui/folder-roles.slint:165 ui/folder-visibility.slint:152
@@ -11722,13 +11722,13 @@ msgid "The proxy didn't accept the user name and password."
 msgstr "代理未接受该用户名和密码。"
 
 #: ui/network.slint:219
-msgid "The proxy asks for {} sign-in, which Flectar Mail doesn't support."
-msgstr "代理要求使用 {} 登录方式，Flectar Mail 不支持。"
+msgid "The proxy asks for {} sign-in, which Mail Fork doesn't support."
+msgstr "代理要求使用 {} 登录方式，Mail Fork 不支持。"
 
 #: ui/network.slint:220
 msgid ""
-"The proxy asks for a way of signing in that Flectar Mail doesn't support."
-msgstr "代理要求的登录方式是 Flectar Mail 不支持的。"
+"The proxy asks for a way of signing in that Mail Fork doesn't support."
+msgstr "代理要求的登录方式是 Mail Fork 不支持的。"
 
 #: ui/network.slint:221
 msgid ""
@@ -11762,10 +11762,10 @@ msgstr "无法保存代理设置。"
 
 #: ui/network.slint:256
 msgid ""
-"How Flectar Mail reaches mail servers and everything else it loads, such as "
+"How Mail Fork reaches mail servers and everything else it loads, such as "
 "pictures in messages."
 msgstr ""
-"Flectar Mail 访问邮件服务器及其他所加载内容（例如邮件中的图片）的方式。"
+"Mail Fork 访问邮件服务器及其他所加载内容（例如邮件中的图片）的方式。"
 
 #: ui/network.slint:275
 msgid "Proxy"
@@ -11789,11 +11789,11 @@ msgstr "所有连接都直接连接到其服务器。"
 
 #: ui/network.slint:283
 msgid ""
-"Every connection Flectar Mail makes goes through this proxy. If it can't be "
-"reached, Flectar Mail doesn't connect without it. Your system may still "
+"Every connection Mail Fork makes goes through this proxy. If it can't be "
+"reached, Mail Fork doesn't connect without it. Your system may still "
 "check certificates with their issuers directly."
 msgstr ""
-"Flectar Mail 的所有连接都会经过此代理。如果无法连到代理，Flectar Mail 不会绕"
+"Mail Fork 的所有连接都会经过此代理。如果无法连到代理，Mail Fork 不会绕"
 "过它直接连接。您的系统仍可能直接向颁发者校验证书。"
 
 #: ui/network.slint:284
@@ -12090,8 +12090,8 @@ msgid "Never translated"
 msgstr "从不翻译"
 
 #: ui/tray.slint:44
-msgid "Show Flectar Mail"
-msgstr "显示 Flectar Mail"
+msgid "Show Mail Fork"
+msgstr "显示 Mail Fork"
 
 #: ui/tray.slint:48
 msgid "Quit"
@@ -13442,15 +13442,15 @@ msgstr "最大化"
 #~ msgstr "您的其他设备会立即登录您的账户。"
 
 #~ msgid ""
-#~ "The outgoing server sends mail without signing in, which Flectar Mail "
+#~ "The outgoing server sends mail without signing in, which Mail Fork "
 #~ "does not support."
-#~ msgstr "发件服务器无需登录即可发送邮件，Flectar Mail 不支持这种方式。"
+#~ msgstr "发件服务器无需登录即可发送邮件，Mail Fork 不支持这种方式。"
 
 #~ msgid ""
-#~ "The outgoing server signs in as {}. Flectar Mail uses one sign-in for "
+#~ "The outgoing server signs in as {}. Mail Fork uses one sign-in for "
 #~ "both servers."
 #~ msgstr ""
-#~ "发件服务器以 {} 身份登录。Flectar Mail 对两个服务器使用同一登录信息。"
+#~ "发件服务器以 {} 身份登录。Mail Fork 对两个服务器使用同一登录信息。"
 
 #~ msgid ""
 #~ "Sign in on a new phone or computer and your accounts, calendars, "

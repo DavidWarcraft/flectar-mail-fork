@@ -19,19 +19,19 @@
 #endif
 
 [Setup]
-AppId={{B3F4C53F-77C7-4639-9938-C01A21F4A0B9}
-AppName=Flectar Mail
+AppId={{2F3BF8A5-8BA6-449F-B3EE-1064D116D982}
+AppName=Mail Fork
 AppVersion={#AppVersion}
 VersionInfoVersion={#NativeVersion}
-AppPublisher=Flectar
-AppPublisherURL=https://flectar.com
-DefaultDirName={localappdata}\Programs\Flectar Mail
+AppPublisher=Mail Fork
+AppPublisherURL=https://github.com/DavidWarcraft/flectar-mail-fork
+DefaultDirName={localappdata}\Programs\Mail Fork
 PrivilegesRequired=lowest
 ArchitecturesAllowed={#Architectures}
 ArchitecturesInstallIn64BitMode={#Architectures}
 MinVersion=10.0
 DisableProgramGroupPage=yes
-UninstallDisplayIcon={app}\flectar-mail.exe
+UninstallDisplayIcon={app}\mail-fork.exe
 SetupIconFile=..\..\resources\app-icon\flectar-mail.ico
 OutputDir=..\..\target
 OutputBaseFilename=flectar-mail-windows-{#Arch}-setup
@@ -51,32 +51,32 @@ Source: "..\..\target\package\windows\*"; DestDir: "{app}"; Flags: ignoreversion
 ; src/mailto_links.rs requires. src/default_email_app.rs writes the same
 ; layout under other names for the portable build.
 [Registry]
-Root: HKA; Subkey: "Software\Classes\FlectarMail.Url.mailto"; ValueType: string; ValueName: ""; ValueData: "Flectar Mail email link"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\FlectarMail.Url.mailto"; ValueType: string; ValueName: "FriendlyTypeName"; ValueData: "Flectar Mail email link"
-Root: HKA; Subkey: "Software\Classes\FlectarMail.Url.mailto\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\flectar-mail.exe"",0"
-Root: HKA; Subkey: "Software\Classes\FlectarMail.Url.mailto\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\flectar-mail.exe"" --mailto ""%1"""
-Root: HKA; Subkey: "Software\Clients\Mail\Flectar Mail"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Clients\Mail\Flectar Mail\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "Flectar Mail"
-Root: HKA; Subkey: "Software\Clients\Mail\Flectar Mail\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "Native, offline-first email client"
-Root: HKA; Subkey: "Software\Clients\Mail\Flectar Mail\Capabilities"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: """{app}\flectar-mail.exe"",0"
-Root: HKA; Subkey: "Software\Clients\Mail\Flectar Mail\Capabilities\URLAssociations"; ValueType: string; ValueName: "mailto"; ValueData: "FlectarMail.Url.mailto"
-Root: HKA; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "Flectar Mail"; ValueData: "Software\Clients\Mail\Flectar Mail\Capabilities"; Flags: uninsdeletevalue
+Root: HKA; Subkey: "Software\Classes\MailFork.Url.mailto"; ValueType: string; ValueName: ""; ValueData: "Mail Fork email link"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\MailFork.Url.mailto"; ValueType: string; ValueName: "FriendlyTypeName"; ValueData: "Mail Fork email link"
+Root: HKA; Subkey: "Software\Classes\MailFork.Url.mailto\DefaultIcon"; ValueType: string; ValueName: ""; ValueData: """{app}\mail-fork.exe"",0"
+Root: HKA; Subkey: "Software\Classes\MailFork.Url.mailto\shell\open\command"; ValueType: string; ValueName: ""; ValueData: """{app}\mail-fork.exe"" --mailto ""%1"""
+Root: HKA; Subkey: "Software\Clients\Mail\Mail Fork"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Clients\Mail\Mail Fork\Capabilities"; ValueType: string; ValueName: "ApplicationName"; ValueData: "Mail Fork"
+Root: HKA; Subkey: "Software\Clients\Mail\Mail Fork\Capabilities"; ValueType: string; ValueName: "ApplicationDescription"; ValueData: "Native, offline-first email client"
+Root: HKA; Subkey: "Software\Clients\Mail\Mail Fork\Capabilities"; ValueType: string; ValueName: "ApplicationIcon"; ValueData: """{app}\mail-fork.exe"",0"
+Root: HKA; Subkey: "Software\Clients\Mail\Mail Fork\Capabilities\URLAssociations"; ValueType: string; ValueName: "mailto"; ValueData: "MailFork.Url.mailto"
+Root: HKA; Subkey: "Software\RegisteredApplications"; ValueType: string; ValueName: "Mail Fork"; ValueData: "Software\Clients\Mail\Mail Fork\Capabilities"; Flags: uninsdeletevalue
 ; Windows that open links belong to the app's taskbar button.
-Root: HKA; Subkey: "Software\Classes\FlectarMail.Url.mailto"; ValueType: string; ValueName: "AppUserModelID"; ValueData: "Flectar.FlectarMail"
+Root: HKA; Subkey: "Software\Classes\MailFork.Url.mailto"; ValueType: string; ValueName: "AppUserModelID"; ValueData: "MailFork.Desktop"
 
 ; New-mail notifications: the class Windows starts the app through when a
 ; notification or one of its buttons is clicked, also after the app has quit.
 ; The Start menu shortcut below names it with the app id the toasts use; the
 ; app checks this command to tell the installed copy from a portable one.
 ; Both are in src/notifications/windows.rs.
-Root: HKA; Subkey: "Software\Classes\CLSID\{{ED445996-CA23-4190-9817-4AABA2693036}"; Flags: uninsdeletekey
-Root: HKA; Subkey: "Software\Classes\CLSID\{{ED445996-CA23-4190-9817-4AABA2693036}\LocalServer32"; ValueType: string; ValueName: ""; ValueData: """{app}\flectar-mail.exe"" --toast-activated"
+Root: HKA; Subkey: "Software\Classes\CLSID\{{8bfc1b89-9dfe-46ec-9f31-2932b7d45720}"; Flags: uninsdeletekey
+Root: HKA; Subkey: "Software\Classes\CLSID\{{8bfc1b89-9dfe-46ec-9f31-2932b7d45720}\LocalServer32"; ValueType: string; ValueName: ""; ValueData: """{app}\mail-fork.exe"" --toast-activated"
 
 [Icons]
-Name: "{userprograms}\Flectar Mail"; Filename: "{app}\flectar-mail.exe"; AppUserModelID: "Flectar.FlectarMail"; AppUserModelToastActivatorCLSID: "ED445996-CA23-4190-9817-4AABA2693036"
+Name: "{userprograms}\Mail Fork"; Filename: "{app}\mail-fork.exe"; AppUserModelID: "MailFork.Desktop"; AppUserModelToastActivatorCLSID: "8bfc1b89-9dfe-46ec-9f31-2932b7d45720"
 
 [Run]
-Filename: "{app}\flectar-mail.exe"; Description: "Open Flectar Mail"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\mail-fork.exe"; Description: "Open Mail Fork"; Flags: nowait postinstall skipifsilent
 
 [Code]
 // The app registers its own per-user sign-in entry; remove it with the app so
@@ -85,7 +85,7 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 begin
   if CurUninstallStep = usPostUninstall then
   begin
-    RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'Flectar Mail');
-    RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run', 'Flectar Mail');
+    RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Run', 'Mail Fork');
+    RegDeleteValue(HKCU, 'Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run', 'Mail Fork');
   end;
 end;

@@ -14,7 +14,7 @@ path = "src/lib.rs"
 
 [dependencies]
 libc = "0.2"
-flectar-mail = { path = "../../..", default-features = false, features = ["remote-content", "gpu-renderer"] }
+flectar-mail = { package = "mail-fork", path = "../../..", default-features = false, features = ["remote-content", "gpu-renderer"] }
 slint-ohos-backend = { path = "../backend" }
 serde_json = "1"
 tokio = { version = "1", features = ["sync", "time"] }

@@ -128,7 +128,7 @@ pub(crate) fn email_fonts() -> Option<&'static super::EmailFonts> {
 
 static SELLS_SYNC: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
 
-/// Whether this copy may send people to the web checkout for Flectar Mail
+/// Whether this copy may send people to the web checkout for Mail Fork
 /// Sync. The APKs on GitHub may. One Google Play installed must not: Play
 /// requires its own billing for in-app purchases.
 pub(crate) fn sells_sync() -> bool {

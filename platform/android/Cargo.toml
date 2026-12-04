@@ -43,7 +43,7 @@ publish = false
 crate-type = ["cdylib"]
 
 [dependencies]
-flectar-mail = { path = "../..", default-features = false, features = ["remote-content"] }
+flectar-mail = { package = "mail-fork", path = "../..", default-features = false, features = ["remote-content"] }
 async-trait = "0.1"
 base64 = "0.23"
 jni = "0.21"

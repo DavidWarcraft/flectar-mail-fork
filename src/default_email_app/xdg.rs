@@ -202,7 +202,7 @@ impl Dirs {
         let id = self.own_desktop_id().ok_or_else(|| {
             io::Error::new(
                 io::ErrorKind::NotFound,
-                "Flectar Mail is not in the applications menu",
+                "Mail Fork is not in the applications menu",
             )
         })?;
         let user = &self.config[0];

@@ -416,7 +416,7 @@ component PricingCard inherits Rectangle {
             @tr("Scheduled emails go out from any of your devices"),
             @tr("Snoozes, reply reminders and templates on every device"),
             @tr("Accounts, sign-ins, signatures, profiles and preferences"),
-            @tr("End-to-end encrypted: not even Flectar Mail can read it"),
+            @tr("End-to-end encrypted: not even Mail Fork can read it"),
         ] : Rectangle {
             // Sized from the text at its width, so lines that wrap on a
             // narrow phone make the card taller.
@@ -623,7 +623,7 @@ export component SyncSettingsPage inherits VerticalBox {
     }
     Text {
         height: max(root.compact ? 51px : 34px, self.preferred-height);
-        text: @tr("Keep your accounts, preferences, templates, snoozes and reply reminders the same on all your devices, and let any of them send your scheduled emails. Everything is end-to-end encrypted, so not even Flectar Mail can read it. Your mail, contacts and calendars keep syncing with your mail provider.");
+        text: @tr("Keep your accounts, preferences, templates, snoozes and reply reminders the same on all your devices, and let any of them send your scheduled emails. Everything is end-to-end encrypted, so not even Mail Fork can read it. Your mail, contacts and calendars keep syncing with your mail provider.");
         color: root.secondary-text;
         font-size: TypeScale.secondary;
         wrap: word-wrap;
@@ -1101,7 +1101,7 @@ component PairingOutcome inherits Text {
         : SyncUi.pairing-stage == "expired" ? root.expired-text
         : SyncUi.pairing-stage == "not-found" ? root.not-found-text
         : SyncUi.pairing-stage == "server" ? @tr("Enter the sync server's address, such as https://sync.example.com.")
-        : SyncUi.pairing-stage == "camera" ? @tr("Turn on camera access for Flectar Mail in your phone's settings to scan a QR code.")
+        : SyncUi.pairing-stage == "camera" ? @tr("Turn on camera access for Mail Fork in your phone's settings to scan a QR code.")
         : SyncUi.pairing-stage == "scanner" ? @tr("The QR code scanner didn't start. Try again, or use a code instead.")
         : SyncUi.pairing-error;
     color: root.body-text;
@@ -1110,7 +1110,7 @@ component PairingOutcome inherits Text {
 }
 
 // Redeeming a code that makes syncing free for a while, such as a year for
-// someone who contributed to Flectar Mail.
+// someone who contributed to Mail Fork.
 export component RedeemCodeDialog inherits SyncModal {
     in property <color> body-text;
     in property <color> secondary-text;
@@ -1192,7 +1192,7 @@ export component RecoveryWordsDialog inherits SyncModal {
     // paste into another device's recovery code field.
     private property <string> file-text: @tr("Flectar Mail Sync recovery code") + "\n\n"
         + SyncUi.recovery-text + "\n\n"
-        + @tr("On a new device, open Settings in Flectar Mail, then Sync, choose Recovery code and enter these 24 words in order.") + "\n\n"
+        + @tr("On a new device, open Settings in Mail Fork, then Sync, choose Recovery code and enter these 24 words in order.") + "\n\n"
         + @tr("Anyone who has these words can restore your Flectar Mail Sync, with the accounts, passwords and sign-ins it carries. Keep this file somewhere only you can reach, such as a password manager or a USB drive.") + "\n";
 
     open: SyncUi.recovery-words.length > 0;
@@ -1201,8 +1201,8 @@ export component RecoveryWordsDialog inherits SyncModal {
 
     Text {
         text: SyncUi.sync-sign-ins
-            ? @tr("If you lose all your devices, these 24 words bring everything back, signed in. Anyone who has them can read your mail and send as you, so write them down or save them somewhere only you can reach, such as a password manager. Flectar Mail cannot show them again.")
-            : @tr("If you lose all your devices, these 24 words bring your sync back. Anyone who has them can read your synced setup, so write them down or save them somewhere only you can reach, such as a password manager. Flectar Mail cannot show them again.");
+            ? @tr("If you lose all your devices, these 24 words bring everything back, signed in. Anyone who has them can read your mail and send as you, so write them down or save them somewhere only you can reach, such as a password manager. Mail Fork cannot show them again.")
+            : @tr("If you lose all your devices, these 24 words bring your sync back. Anyone who has them can read your synced setup, so write them down or save them somewhere only you can reach, such as a password manager. Mail Fork cannot show them again.");
         color: root.body-text;
         font-size: TypeScale.secondary;
         wrap: word-wrap;
@@ -1298,7 +1298,7 @@ export component InviteDeviceDialog inherits SyncModal {
         wrap: word-wrap;
     }
     if SyncUi.pairing-stage == "code" && !root.with-code : Text {
-        text: @tr("On your phone or other device, open Flectar Mail, go to Settings → Sync → Connect this device, and scan this code.");
+        text: @tr("On your phone or other device, open Mail Fork, go to Settings → Sync → Connect this device, and scan this code.");
         color: root.body-text;
         font-size: TypeScale.secondary;
         wrap: word-wrap;
@@ -1308,7 +1308,7 @@ export component InviteDeviceDialog inherits SyncModal {
         label: @tr("QR code for adding a device");
     }
     if SyncUi.pairing-stage == "code" && root.with-code : Text {
-        text: @tr("On your other device, open Flectar Mail and choose Enter code, on the welcome screen or in Settings → Sync → Connect this device. Then type:");
+        text: @tr("On your other device, open Mail Fork and choose Enter code, on the welcome screen or in Settings → Sync → Connect this device. Then type:");
         color: root.body-text;
         font-size: TypeScale.secondary;
         wrap: word-wrap;

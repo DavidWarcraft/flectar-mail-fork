@@ -1956,8 +1956,8 @@ dependencies = [
 ]
 
 [[package]]
-name = "flectar-mail"
-version = "0.1.0-beta.1"
+name = "mail-fork"
+version = "0.1.0-beta.1-fork.1"
 dependencies = [
  "anyrender",
  "anyrender_vello_cpu",

@@ -1,11 +1,6 @@
-<div align="center">
-  <img src="resources/app-icon/flectar-mail-masked.png" width="88" alt="Flectar Mail logo">
-  <h1 align="center">
-    Flectar Mail Fork
-  </h1>
-</div>
+## Mail Fork for Windows
 
-Based on [Flectar Mail](https://github.com/flectar/mail)
+Based on [Flectar Mail](https://github.com/flectar/mail). Built and supported independently by the fork maintainers
 
 <img width="2640" height="1600" alt="Original Flectar Mail" src="https://github.com/user-attachments/assets/20e1a50d-efb4-49be-ad85-3c87c9918fc7" />
 
@@ -18,4 +13,3 @@ Based on [Flectar Mail](https://github.com/flectar/mail)
 - Clickable meeting links in calendar event details, including the location field
 
 ![Clickable location in calendar event details](docs/screenshots/clickable-meeting-link.png)
-

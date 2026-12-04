@@ -100,7 +100,9 @@ pub(crate) fn apply(app: &AppWindow, icon: models::AppIcon) {
     #[cfg(target_os = "windows")]
     {
         CHOSEN.set(icon);
-        taskbar::show(icon);
+        if available {
+            taskbar::show(icon);
+        }
         if let Some(window) = crate::window_chrome::main_window() {
             taskbar::describe_window(window, icon);
         }

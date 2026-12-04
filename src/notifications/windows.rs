@@ -57,17 +57,17 @@ use windows::{
 
 /// The installed copy's app id, on its process, its Start menu shortcut and
 /// its toasts (platform/windows/installer.iss).
-const INSTALLED_AUMID: &str = "Flectar.FlectarMail";
+const INSTALLED_AUMID: &str = "MailFork.Desktop";
 /// A portable copy's app id, apart from the installed copy's.
-const PORTABLE_AUMID: &str = "Flectar.FlectarMail.Portable";
+const PORTABLE_AUMID: &str = "MailFork.Desktop.Portable";
 /// The `Application Id` in platform/windows/msix/AppxManifest.xml.in.
-const PACKAGE_APPLICATION_ID: &str = "FlectarMail";
+const PACKAGE_APPLICATION_ID: &str = "MailFork";
 /// The activator class the installer registers.
-const INSTALLED_ACTIVATOR: GUID = GUID::from_u128(0xED445996_CA23_4190_9817_4AABA2693036);
+const INSTALLED_ACTIVATOR: GUID = GUID::from_u128(0x8bfc1b89_9dfe_46ec_9f31_2932b7d45720);
 /// The activator class a portable copy registers for itself.
-const PORTABLE_ACTIVATOR: GUID = GUID::from_u128(0x41EF731B_ECFA_4F1F_8DB4_9B7B00AD4804);
+const PORTABLE_ACTIVATOR: GUID = GUID::from_u128(0x3da4dbdd_7309_4146_9aa4_c65eee19c257);
 /// The activator class the Store package declares.
-const PACKAGED_ACTIVATOR: GUID = GUID::from_u128(0x6D5AB7B0_F5FC_4A63_B767_DB4CE788E699);
+const PACKAGED_ACTIVATOR: GUID = GUID::from_u128(0x9e0689fa_3463_4dcc_a74c_3308af3d3691);
 /// What COM starts the app with for a click while it isn't running, before
 /// its own `-Embedding`.
 const ACTIVATION_ARGUMENT: &str = "--toast-activated";
@@ -83,7 +83,7 @@ const SETTING_NOT_KEPT_YET: HRESULT = HRESULT(0x8007_0490_u32 as i32);
 const INTRODUCTION_TAG: &str = "introduction";
 const INTRODUCTION_GROUP: &str = "app";
 
-/// How this copy of Flectar Mail is installed, which decides who registers
+/// How this copy of Mail Fork is installed, which decides who registers
 /// its app id and activator.
 #[derive(Clone, Debug, PartialEq, Eq)]
 enum Install {
@@ -130,7 +130,7 @@ impl Install {
     }
 }
 
-/// A copy of Flectar Mail without package identity, whose taskbar button,
+/// A copy of Mail Fork without package identity, whose taskbar button,
 /// shortcuts and toasts share its app id.
 pub(crate) struct Unpackaged {
     pub(crate) app_id: &'static str,
@@ -429,7 +429,7 @@ impl Toasts {
         let notifier = self.notifier()?;
         let document = XmlDocument::new()?;
         document.LoadXml(&HSTRING::from(
-            r#"<toast><visual><binding template="ToastGeneric"><text>Flectar Mail</text></binding></visual><audio silent="true"/></toast>"#,
+            r#"<toast><visual><binding template="ToastGeneric"><text>Mail Fork</text></binding></visual><audio silent="true"/></toast>"#,
         ))?;
         let toast = ToastNotification::CreateToastNotification(&document)?;
         toast.SetTag(&HSTRING::from(INTRODUCTION_TAG))?;
@@ -780,7 +780,7 @@ fn register_portable() -> Result<(), String> {
     let app = windows_registry::CURRENT_USER
         .create(format!(r"Software\Classes\AppUserModelId\{PORTABLE_AUMID}"))
         .map_err(|error| error.to_string())?;
-    app.set_expand_string("DisplayName", "Flectar Mail")
+    app.set_expand_string("DisplayName", "Mail Fork")
         .and_then(|()| app.set_string("CustomActivator", &activator))
         .map_err(|error| error.to_string())?;
     if let Some(icon) = portable_icon() {
@@ -801,7 +801,7 @@ fn register_portable() -> Result<(), String> {
 /// The icon file for a portable copy's toasts, in the user's local app data.
 fn portable_icon() -> Option<std::path::PathBuf> {
     let directory =
-        std::path::PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join("flectar-mail");
+        std::path::PathBuf::from(std::env::var_os("LOCALAPPDATA")?).join("mail-fork");
     let icon = directory.join("notification-icon.png");
     let current = std::fs::read(&icon).is_ok_and(|written| written == PORTABLE_ICON);
     if !current {
@@ -942,7 +942,7 @@ mod tests {
     fn classes_are_written_as_the_registry_expects() {
         assert_eq!(
             guid_text(INSTALLED_ACTIVATOR),
-            "{ED445996-CA23-4190-9817-4AABA2693036}"
+            "{8bfc1b89-9dfe-46ec-9f31-2932b7d45720}"
         );
     }
 }

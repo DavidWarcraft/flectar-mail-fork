@@ -37,12 +37,12 @@ vello = { path = "crates/vello" }
 jmap-client = { path = "crates/jmap-client" }
 
 [package]
-name = "flectar-mail"
-version = "0.1.0-beta.1"
+name = "mail-fork"
+version = "0.1.0-beta.1-fork.1"
 description = "A native email client built with Rust, Slint, and Blitz"
 license = "AGPL-3.0-only"
-repository = "https://github.com/flectar/mail"
-homepage = "https://flectar.com"
+repository = "https://github.com/DavidWarcraft/flectar-mail-fork"
+homepage = "https://github.com/DavidWarcraft/flectar-mail-fork"
 publish = false
 edition = "2024"
 rust-version = "1.95"
@@ -50,10 +50,11 @@ build = "build.rs"
 autobins = false
 
 [lib]
+name = "flectar_mail"
 path = "src/lib.rs"
 
 [[bin]]
-name = "flectar-mail"
+name = "mail-fork"
 path = "src/desktop.rs"
 
 [features]

@@ -27,8 +27,8 @@ impl Paths {
             )
         })?;
         Ok(Self::new(
-            data_root.join("flectar-mail"),
-            cache_root.join("flectar-mail"),
+            data_root.join("mail-fork"),
+            cache_root.join("mail-fork"),
         ))
     }
 

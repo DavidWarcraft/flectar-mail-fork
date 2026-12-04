@@ -52,6 +52,7 @@ fn shows_icon(path: &str, index: i32, executable: &str, wanted: i32) -> bool {
 }
 
 /// The icon a pin of a portable copy's window takes, by resource id.
+#[cfg(test)]
 fn relaunch_icon(executable: &str, icon: AppIcon) -> String {
     format!("{executable},-{}", resource_id(icon))
 }
@@ -61,7 +62,7 @@ pub(super) use system::{describe_window, forget_window, offered, show};
 
 #[cfg(target_os = "windows")]
 mod system {
-    use super::{AppIcon, icon_index, relaunch_icon, shows_icon};
+    use super::{AppIcon, icon_index, shows_icon};
     use crate::notifications::Unpackaged;
     use crate::platform::windows_install::same_file;
     use std::path::{Path, PathBuf};
@@ -102,7 +103,8 @@ mod system {
     /// Whether the taskbar can show the chosen icon: not for the Store
     /// package, which therefore doesn't offer the choice.
     pub(in crate::app_icon) fn offered() -> bool {
-        copy().is_some()
+        // This distribution leaves the executable icon to Windows.
+        false
     }
 
     /// Name `icon` in this copy's shortcuts. It happens off the UI thread,
@@ -294,7 +296,7 @@ mod system {
     /// changes. Called on the window's thread.
     pub(in crate::app_icon) fn describe_window(
         window: windows_sys::Win32::Foundation::HWND,
-        icon: AppIcon,
+        _icon: AppIcon,
     ) {
         let Some(copy) = copy().filter(|copy| copy.portable) else {
             return;
@@ -310,11 +312,11 @@ mod system {
             ),
             (
                 &PKEY_AppUserModel_RelaunchDisplayNameResource,
-                Some("Flectar Mail".to_owned()),
+                Some("Mail Fork".to_owned()),
             ),
             (
                 &PKEY_AppUserModel_RelaunchIconResource,
-                Some(relaunch_icon(&executable, icon)),
+                None,
             ),
             (&PKEY_AppUserModel_ID, Some(copy.app_id.to_owned())),
         ];
@@ -405,24 +407,16 @@ mod tests {
     ];
 
     #[test]
-    fn the_executable_embeds_every_icon_under_its_id() {
+    fn the_executable_has_no_bundled_icon() {
         let build = include_str!("../../build.rs");
-        assert!(build.contains(r#".set_icon("resources/app-icon/flectar-mail.ico")"#));
-        for icon in ICONS.into_iter().skip(1) {
-            let name = format!("{icon:?}").to_lowercase();
-            assert!(
-                build.contains(&format!("({}, \"{name}\")", resource_id(icon))),
-                "build.rs embeds {name} as resource {}",
-                resource_id(icon)
-            );
-        }
+        assert!(!build.contains("resources.set_icon"));
     }
 
     #[test]
     fn shortcuts_name_the_default_icon_by_position_and_the_others_by_id() {
         let indices = ICONS.map(icon_index);
         assert_eq!(indices, [0, -2, -3, -4, -5, -6]);
-        let executable = r"C:\Users\Ada\AppData\Local\Programs\Flectar Mail\flectar-mail.exe";
+        let executable = r"C:\Users\Ada\AppData\Local\Programs\Mail Fork\flectar-mail.exe";
         assert_eq!(
             relaunch_icon(executable, AppIcon::Green),
             format!("{executable},-5")
@@ -435,7 +429,7 @@ mod tests {
 
     #[test]
     fn a_shortcut_already_showing_the_icon_is_left_alone() {
-        let executable = r"C:\Programs\Flectar Mail\flectar-mail.exe";
+        let executable = r"C:\Programs\Mail Fork\flectar-mail.exe";
         // As the setup program writes it: no icon of its own.
         assert!(shows_icon("", 0, executable, 0));
         assert!(!shows_icon("", 0, executable, -5));
