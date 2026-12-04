@@ -12,8 +12,10 @@ Based on [Flectar Mail](https://github.com/flectar/mail)
 ## What this fork adds
 
 - Configurable Windows meeting reminders in Settings → Notifications, from 5 minutes to 1 hour, with sound previews and support for custom MP3 and WAV files
-- Clickable meeting links in calendar event details, including the location field
 
 ![Meeting reminder and sound settings](docs/screenshots/meeting-reminders.png)
 
+- Clickable meeting links in calendar event details, including the location field
+- 
 ![Clickable location in calendar event details](docs/screenshots/clickable-meeting-link.png)
+
