@@ -782,6 +782,7 @@ pub(crate) fn spawn_core_event_listener(
     core: CoreMailSource,
     pending: Arc<Mutex<PendingCoreUpdates>>,
     wake: UiWake,
+    notification_host: Option<Arc<dyn crate::notifications::NotificationHost>>,
 ) {
     let mut events = core.subscribe_events();
     // Weak, so the loop still ends when the core and its event bus are gone.
@@ -882,6 +883,12 @@ pub(crate) fn spawn_core_event_listener(
                         .unwrap_or_else(|poisoned| poisoned.into_inner())
                         .calendar_changed = true;
                     true
+                }
+                Ok(CoreEvent::EventReminder { event, sound, .. }) => {
+                    if let Some(host) = &notification_host {
+                        tokio::spawn(host.show_meeting(*event, sound));
+                    }
+                    false
                 }
                 Ok(CoreEvent::ContactsUpdated { .. }) => {
                     pending
@@ -1016,6 +1023,8 @@ pub(crate) fn apply_settings(app: &AppWindow, settings: &Settings) {
     app.set_download_directory_available(cfg!(desktop));
     app.set_notifications_enabled(settings.notifications_enabled);
     app.set_notification_sound_enabled(settings.sound_enabled);
+    #[cfg(target_os = "windows")]
+    crate::settings_controller::apply_meeting_reminders(app, settings);
     app.set_unread_badge_enabled(settings.unread_badge_enabled);
     app.global::<Updates>()
         .set_enabled(settings.check_for_updates);

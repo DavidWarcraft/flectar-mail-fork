@@ -21,6 +21,15 @@ export global SystemNotifications {
     // on Android); "low-power" while Low Power Mode or Battery Saver pauses
     // it. "" where the app follows the accounts itself.
     in property <string> background-checks;
+    in property <bool> meeting-supported;
+    in property <[bool]> meeting-leads;
+    in property <int> meeting-sound;
+    in property <string> meeting-sound-file;
+    in property <bool> meeting-preview-failed;
+    callback set-meeting-lead(int, bool);
+    callback set-meeting-sound(int);
+    callback preview-meeting-sound();
+
     callback open-settings();
     // The app's page in the system settings, where Background App Refresh is.
     callback open-app-settings();

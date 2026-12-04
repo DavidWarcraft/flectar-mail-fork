@@ -18,6 +18,60 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
 "X-Generator: Weblate 2026.11.2\n"
 
+msgid "Meeting reminders"
+msgstr "Напоминания о встречах"
+
+msgid "5 minutes before"
+msgstr "За 5 минут"
+
+msgid "10 minutes before"
+msgstr "За 10 минут"
+
+msgid "15 minutes before"
+msgstr "За 15 минут"
+
+msgid "30 minutes before"
+msgstr "За 30 минут"
+
+msgid "1 hour before"
+msgstr "За 1 час"
+
+msgid "Reminder sound"
+msgstr "Звук напоминания"
+
+msgid "Reminder"
+msgstr "Напоминание Windows"
+
+msgid "System default"
+msgstr "Стандартный звук Windows"
+
+msgid "No sound"
+msgstr "Без звука"
+
+msgid "Custom MP3 or WAV"
+msgstr "Свой файл MP3 или WAV"
+
+msgid "Choose another audio file"
+msgstr "Выбрать другой аудиофайл"
+
+msgid "Play sample"
+msgstr "Прослушать"
+
+msgid "Could not play the reminder sound"
+msgstr "Не удалось воспроизвести звук напоминания"
+
+msgid "Choose calendar reminder sound"
+msgstr "Выбрать звук напоминания"
+
+msgid "Audio files"
+msgstr "Аудиофайлы"
+
+msgid "Choose an MP3 or WAV audio file."
+msgstr "Выбери аудиофайл MP3 или WAV"
+
+msgid "Could not save calendar reminders: {}"
+msgstr "Не удалось сохранить напоминания: {}"
+
 #: ui/account-discovery.slint:35
 msgid "Looking up the server settings for {}…"
 msgstr "Поиск настроек сервера для {}…"

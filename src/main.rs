@@ -5097,6 +5097,7 @@ pub fn run(platform: PlatformContext) -> Result<(), Box<dyn std::error::Error>> 
                         core.clone(),
                         Arc::clone(&startup_pending_core_updates),
                         startup_core_wake.clone(),
+                        startup_notification_host.clone(),
                     );
                     startup_device_sync.attach(&app, &core);
                     notifications::spawn_dispatcher(

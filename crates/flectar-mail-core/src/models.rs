@@ -2465,6 +2465,22 @@ pub enum ActionKind {
 }
 
 impl Settings {
+    pub fn calendar_reminders(&self) -> MeetingReminders {
+        let mut settings = self
+            .meeting_reminders
+            .clone()
+            .unwrap_or_else(|| MeetingReminders {
+                leads_minutes: vec![self.meeting_notify_lead_minutes],
+                sound: MeetingReminderSound::default(),
+            });
+        settings
+            .leads_minutes
+            .retain(|lead| (1..=60).contains(lead));
+        settings.leads_minutes.sort_unstable();
+        settings.leads_minutes.dedup();
+        settings
+    }
+
     pub fn mail_grouping(&self) -> MailGrouping {
         if self.conversation_view {
             MailGrouping::Conversations
@@ -3457,6 +3473,35 @@ impl MarkRead {
     }
 }
 
+/// Sound for a local calendar reminder. File paths stay on this device.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum MeetingReminderSound {
+    #[default]
+    Reminder,
+    Default,
+    Silent,
+    File(std::path::PathBuf),
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MeetingReminders {
+    pub leads_minutes: Vec<i64>,
+    pub sound: MeetingReminderSound,
+}
+
+impl MeetingReminders {
+    pub const LEADS: [i64; 5] = [5, 10, 15, 30, 60];
+
+    pub fn with_lead(&mut self, minutes: i64, enabled: bool) {
+        self.leads_minutes.retain(|&lead| lead != minutes);
+        if enabled && Self::LEADS.contains(&minutes) {
+            self.leads_minutes.push(minutes);
+        }
+        self.leads_minutes.sort_unstable();
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Settings {
@@ -3624,6 +3669,9 @@ pub struct Settings {
     /// Minutes before a meeting to fire a desktop reminder; 0 disables.
     #[serde(default = "default_notify_lead")]
     pub meeting_notify_lead_minutes: i64,
+    /// Calendar reminder preferences on this device, when explicitly set.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub meeting_reminders: Option<MeetingReminders>,
     /// Which invitations found in mail join the calendar before an answer.
     #[serde(default)]
     pub add_invitations: AddInvitations,
@@ -4037,6 +4085,7 @@ impl Default for Settings {
             voice_profile: String::new(),
             voice_learned_at: 0,
             meeting_notify_lead_minutes: 10,
+            meeting_reminders: None,
             add_invitations: AddInvitations::default(),
             notifications_enabled: true,
             sync_interval_minutes: default_sync_interval_minutes(),

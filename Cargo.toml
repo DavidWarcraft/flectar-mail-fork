@@ -162,6 +162,7 @@ webbrowser = "1.2"
 windows-sys = { version = "0.61", features = [
     "Win32_Foundation",
     "Win32_Graphics_Gdi",
+    "Win32_Media_Audio",
     "Win32_Networking_WinHttp",
     "Win32_Security",
     "Win32_Security_Authorization",
@@ -193,6 +194,8 @@ windows = { version = "0.62", default-features = false, features = [
     "Data_Xml_Dom",
     "Foundation",
     "Foundation_Collections",
+    "Media_Core",
+    "Media_Playback",
     "Networking_Connectivity",
     "UI_Notifications",
     "UI_ViewManagement",

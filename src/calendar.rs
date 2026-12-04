@@ -19,6 +19,45 @@ use std::{
     rc::Rc,
 };
 
+fn web_url(candidate: &str) -> Option<String> {
+    let url = url::Url::parse(candidate.trim()).ok()?;
+    (matches!(url.scheme(), "http" | "https")
+        && url.has_host()
+        && url.username().is_empty()
+        && url.password().is_none())
+    .then(|| url.into())
+}
+
+fn calendar_links(location: &str, description: &str) -> (Vec<String>, Vec<String>) {
+    let mut finder = linkify::LinkFinder::new();
+    finder.kinds(&[linkify::LinkKind::Url]);
+    let mut seen = HashSet::new();
+    let mut links = |text| {
+        finder
+            .links(text)
+            .filter_map(|link| web_url(link.as_str()))
+            .filter(|url| seen.insert(url.clone()))
+            .collect()
+    };
+    (links(location), links(description))
+}
+
+#[cfg(test)]
+#[test]
+fn calendar_links_keep_distinct_web_links_in_display_order() {
+    assert_eq!(
+        calendar_links(
+            "Join at https://meet.example/room",
+            "Again: https://meet.example/room. Notes: https://example.com/notes. Ignore file:///tmp/a and https://user:secret@example.com/",
+        ),
+        (
+            vec!["https://meet.example/room".to_owned()],
+            vec!["https://example.com/notes".to_owned()],
+        ),
+    );
+    assert_eq!(web_url("javascript:alert(1)"), None);
+}
+
 #[derive(Clone)]
 pub(crate) struct LocalCalendarEvent {
     pub(crate) id: i32,
@@ -630,6 +669,16 @@ fn event_row(
         .accounts
         .iter()
         .find(|account| account.id == event.account_id);
+    let (mut location_links, links) = calendar_links(&event.location, &event.description);
+    let location_url = web_url(&event.location)
+        .filter(|url| location_links.len() == 1 && location_links[0] == *url)
+        .unwrap_or_default();
+    let join_url = web_url(&event.join_url)
+        .filter(|url| !location_links.contains(url))
+        .unwrap_or_default();
+    if !location_url.is_empty() {
+        location_links.clear();
+    }
     CalendarEventRow {
         id: event.id,
         editable: event.is_local,
@@ -686,10 +735,22 @@ fn event_row(
             .unwrap_or_default()
             .into(),
         location: event.location.clone().into(),
+        location_url: location_url.into(),
+        location_links: ModelRc::new(VecModel::from(
+            location_links
+                .into_iter()
+                .map(SharedString::from)
+                .collect::<Vec<_>>(),
+        )),
         organizer: event.organizer.clone().into(),
         description: event.description.clone().into(),
         attendees: guest_list(app, &event.attendees).into(),
-        join_url: event.join_url.clone().into(),
+        join_url: join_url.into(),
+        links: ModelRc::new(VecModel::from(
+            links.into_iter()
+                .map(SharedString::from)
+                .collect::<Vec<_>>(),
+        )),
         rsvp_status: event.rsvp_status.clone().into(),
         recurrence: event.recurrence.clone().into(),
         status: event.status.clone().into(),

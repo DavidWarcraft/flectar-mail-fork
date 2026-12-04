@@ -51,6 +51,34 @@ pub(crate) fn attach(
             system.set_badge_supported(controls.badge);
             // Until the system answers.
             system.set_availability("allowed".into());
+            #[cfg(target_os = "windows")]
+            {
+                let host = Arc::clone(host);
+                let state = Rc::downgrade(state);
+                let runtime = runtime.clone();
+                let app = app.as_weak();
+                system.on_preview_meeting_sound(move || {
+                    let Some(core) = state.upgrade().and_then(|state| state.borrow().core.clone())
+                    else {
+                        return;
+                    };
+                    let host = Arc::clone(&host);
+                    let app = app.clone();
+                    runtime.spawn(async move {
+                        let played = match core.load_settings().await {
+                            Ok(settings) => {
+                                host.preview_meeting_sound(settings.calendar_reminders().sound)
+                                    .await
+                            }
+                            Err(_) => false,
+                        };
+                        let _ = app.upgrade_in_event_loop(move |app| {
+                            app.global::<SystemNotifications>()
+                                .set_meeting_preview_failed(!played);
+                        });
+                    });
+                });
+            }
             let host = Arc::clone(host);
             system.on_open_settings(move || host.open_settings());
             #[cfg(background_checks)]

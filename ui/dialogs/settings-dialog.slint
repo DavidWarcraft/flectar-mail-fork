@@ -4130,6 +4130,60 @@ export component SettingsDialog inherits Rectangle {
                                     }
                                 }
                             }
+                            if SystemNotifications.meeting-supported : Rectangle {
+                                height: self.preferred-height;
+                                vertical-stretch: 0;
+                                background: root.surface;
+                                border-radius: LayoutMetrics.corner-radius;
+                                border-width: 1px;
+                                border-color: root.border-subtle;
+                                VerticalBox {
+                                    padding: 18px;
+                                    spacing: 4px;
+                                    Text {
+                                        text: @tr("Meeting reminders");
+                                        color: root.heading;
+                                        font-size: TypeScale.secondary;
+                                        font-weight: 700;
+                                    }
+                                    for label[index] in [
+                                        @tr("5 minutes before"), @tr("10 minutes before"),
+                                        @tr("15 minutes before"), @tr("30 minutes before"),
+                                        @tr("1 hour before"),
+                                    ] : SettingsSwitchRow {
+                                        compact: root.compact;
+                                        title: label;
+                                        title-color: root.heading;
+                                        description-color: root.faint-text;
+                                        checked: SystemNotifications.meeting-leads[index];
+                                        toggled(value) => { SystemNotifications.set-meeting-lead(index, value); }
+                                    }
+                                    Rectangle { height: 1px; background: root.border-subtle; }
+                                    SettingsSelectRow {
+                                        compact: root.compact;
+                                        title: @tr("Reminder sound");
+                                        description: SystemNotifications.meeting-sound-file;
+                                        choices: [@tr("Reminder"), @tr("System default"), @tr("No sound"), @tr("Custom MP3 or WAV")];
+                                        selected-index: SystemNotifications.meeting-sound;
+                                        title-color: root.heading;
+                                        description-color: root.faint-text;
+                                        selected(index, selection) => { SystemNotifications.set-meeting-sound(index); }
+                                    }
+                                    if SystemNotifications.meeting-sound == 3 : Button {
+                                        text: @tr("Choose another audio file");
+                                        clicked => { SystemNotifications.set-meeting-sound(3); }
+                                    }
+                                    if SystemNotifications.meeting-sound != 2 : Button {
+                                        text: @tr("Play sample");
+                                        clicked => { SystemNotifications.preview-meeting-sound(); }
+                                    }
+                                    if SystemNotifications.meeting-preview-failed : Text {
+                                        text: @tr("Could not play the reminder sound");
+                                        color: root.heading;
+                                        wrap: word-wrap;
+                                    }
+                                }
+                            }
                         }
                     }
 

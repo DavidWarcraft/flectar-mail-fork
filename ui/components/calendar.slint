@@ -497,6 +497,8 @@ export component FunctionalCalendarView inherits Rectangle {
     private property <string> detail-calendar: "";
     private property <string> detail-account: "";
     private property <string> detail-location: "";
+    private property <string> detail-location-url: "";
+    private property <[string]> detail-location-links: [];
     private property <string> detail-organizer: "";
     private property <string> detail-access: "";
     private property <string> detail-sync: "";
@@ -506,6 +508,7 @@ export component FunctionalCalendarView inherits Rectangle {
     private property <string> detail-attendees: "";
     private property <string> detail-description: "";
     private property <string> detail-join-url: "";
+    private property <[string]> detail-links: [];
     private property <int> detail-event-id: 0;
     private property <bool> detail-event-editable: false;
     private property <bool> detail-answerable: false;
@@ -550,6 +553,8 @@ export component FunctionalCalendarView inherits Rectangle {
         root.detail-account = source.account-name == "" || source.account-name == source.email
             ? source.email : source.account-name + " · " + source.email;
         root.detail-location = "";
+        root.detail-location-url = "";
+        root.detail-location-links = [];
         root.detail-organizer = "";
         root.detail-access = source.read-only ? @tr("Read only") : @tr("Read and write");
         root.detail-sync = source.last-synced != "" ? @tr("Last synced {}", source.last-synced) : @tr("Not synced yet");
@@ -561,6 +566,7 @@ export component FunctionalCalendarView inherits Rectangle {
         root.detail-attendees = "";
         root.detail-description = "";
         root.detail-join-url = "";
+        root.detail-links = [];
         root.detail-event-id = 0;
         root.detail-event-editable = false;
         root.detail-answerable = false;
@@ -580,6 +586,8 @@ export component FunctionalCalendarView inherits Rectangle {
         root.detail-calendar = event.calendar != "" ? event.calendar : @tr("Default calendar");
         root.detail-account = event.account;
         root.detail-location = event.location;
+        root.detail-location-url = event.location-url;
+        root.detail-location-links = event.location-links;
         root.detail-organizer = event.organizer;
         root.detail-access = "";
         root.detail-sync = "";
@@ -589,6 +597,7 @@ export component FunctionalCalendarView inherits Rectangle {
         root.detail-attendees = event.attendees;
         root.detail-description = event.description;
         root.detail-join-url = event.join-url;
+        root.detail-links = event.links;
         root.detail-event-id = event.id;
         root.detail-event-editable = event.editable;
         root.detail-answerable = event.answerable;
@@ -1246,6 +1255,8 @@ export component FunctionalCalendarView inherits Rectangle {
         calendar: root.detail-calendar;
         account: root.detail-account;
         location: root.detail-location;
+        location-url: root.detail-location-url;
+        location-links: root.detail-location-links;
         organizer: root.detail-organizer;
         access: root.detail-access;
         sync: root.detail-sync;
@@ -1255,6 +1266,7 @@ export component FunctionalCalendarView inherits Rectangle {
         attendees: root.detail-attendees;
         description: root.detail-description;
         join-url: root.detail-join-url;
+        links: root.detail-links;
         editable: root.detail-event-editable;
         answerable: root.detail-answerable;
         removable: root.detail-removable;

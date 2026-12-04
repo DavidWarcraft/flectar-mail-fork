@@ -774,6 +774,8 @@ pub(super) fn restore_account_backup(
     ) as f32);
     app.set_notifications_enabled(settings.notifications_enabled);
     app.set_notification_sound_enabled(settings.sound_enabled);
+    #[cfg(target_os = "windows")]
+    crate::settings_controller::apply_meeting_reminders(app, &settings);
     app.set_unread_badge_enabled(settings.unread_badge_enabled);
     app.global::<Updates>()
         .set_enabled(settings.check_for_updates);

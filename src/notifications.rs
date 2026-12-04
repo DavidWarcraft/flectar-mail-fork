@@ -92,6 +92,23 @@ pub trait NotificationHost: Send + Sync + 'static {
     /// Show these notifications, replacing any shown under the same
     /// [`AlertId`]. Answers for each, in order, once the system took it.
     fn show(&self, alerts: Vec<Alert>) -> HostFuture<Vec<Result<(), Failure>>>;
+
+    /// A calendar alert, independent of the new-mail notification mode.
+    fn show_meeting(
+        &self,
+        _meeting: flectar_mail_core::models::CalendarEvent,
+        _sound: flectar_mail_core::models::MeetingReminderSound,
+    ) -> HostFuture<()> {
+        Box::pin(std::future::ready(()))
+    }
+
+    #[cfg(target_os = "windows")]
+    fn preview_meeting_sound(
+        &self,
+        _sound: flectar_mail_core::models::MeetingReminderSound,
+    ) -> HostFuture<bool> {
+        Box::pin(std::future::ready(false))
+    }
     /// Take these notifications back. Ids the system no longer shows are
     /// ignored.
     fn withdraw(&self, ids: Vec<AlertId>) -> HostFuture<()>;

@@ -51,6 +51,154 @@ fn save_download_directory(
     }
 }
 
+#[cfg(target_os = "windows")]
+pub(super) fn apply_meeting_reminders(
+    app: &AppWindow,
+    settings: &flectar_mail_core::models::Settings,
+) {
+    use flectar_mail_core::models::{MeetingReminderSound, MeetingReminders};
+
+    let config = settings.calendar_reminders();
+    let system = app.global::<SystemNotifications>();
+    system.set_meeting_leads(ModelRc::new(VecModel::from(
+        MeetingReminders::LEADS
+            .map(|lead| config.leads_minutes.contains(&lead))
+            .to_vec(),
+    )));
+    let (index, file) = match &config.sound {
+        MeetingReminderSound::Reminder => (0, None),
+        MeetingReminderSound::Default => (1, None),
+        MeetingReminderSound::Silent => (2, None),
+        MeetingReminderSound::File(path) => (3, path.file_name()),
+    };
+    system.set_meeting_sound(index);
+    system.set_meeting_preview_failed(false);
+    system.set_meeting_sound_file(
+        file.map(|name| name.to_string_lossy().into_owned())
+            .unwrap_or_default()
+            .into(),
+    );
+}
+
+#[cfg(target_os = "windows")]
+fn register_meeting_reminders(
+    app: &AppWindow,
+    state: &Rc<RefCell<InboxState>>,
+    runtime: &tokio::runtime::Handle,
+) {
+    use flectar_mail_core::models::{MeetingReminderSound, MeetingReminders};
+
+    let system = app.global::<SystemNotifications>();
+    system.set_meeting_supported(true);
+
+    let app_weak = app.as_weak();
+    let state_for_leads = Rc::clone(state);
+    let runtime_for_leads = runtime.clone();
+    system.on_set_meeting_lead(move |index, enabled| {
+        let Some(app) = app_weak.upgrade() else {
+            return;
+        };
+        let Some(&lead) = usize::try_from(index)
+            .ok()
+            .and_then(|i| MeetingReminders::LEADS.get(i))
+        else {
+            return;
+        };
+        let Some(core) = state_for_leads.borrow().core.clone() else {
+            return;
+        };
+        apply_meeting_reminder_result(
+            &app,
+            runtime_for_leads.block_on(
+                core.file_core()
+                    .update_meeting_reminders(move |config| config.with_lead(lead, enabled)),
+            ),
+        );
+    });
+
+    let app_weak = app.as_weak();
+    let state_for_sound = Rc::clone(state);
+    let runtime_for_sound = runtime.clone();
+    system.on_set_meeting_sound(move |index| {
+        let Some(core) = state_for_sound.borrow().core.clone() else {
+            return;
+        };
+        let app_weak = app_weak.clone();
+        let runtime = runtime_for_sound.clone();
+        let _ = slint::spawn_local(async move {
+            let sound = match index {
+                0 => MeetingReminderSound::Reminder,
+                1 => MeetingReminderSound::Default,
+                2 => MeetingReminderSound::Silent,
+                3 => {
+                    let Some(app) = app_weak.upgrade() else {
+                        return;
+                    };
+                    let title = crate::ui_message::translated(
+                        &app,
+                        &UiMessage::plain("Choose calendar reminder sound"),
+                    );
+                    let filter =
+                        crate::ui_message::translated(&app, &UiMessage::plain("Audio files"));
+                    drop(app);
+                    let Some(file) = rfd::AsyncFileDialog::new()
+                        .set_title(title.as_str())
+                        .add_filter(filter.as_str(), &["mp3", "wav"])
+                        .pick_file()
+                        .await
+                    else {
+                        if let Some(app) = app_weak.upgrade()
+                            && let Ok(settings) = runtime.block_on(core.load_settings())
+                        {
+                            apply_meeting_reminders(&app, &settings);
+                        }
+                        return;
+                    };
+                    let path = file.path();
+                    if !path.is_file()
+                        || !path.extension().is_some_and(|ext| {
+                            ext.eq_ignore_ascii_case("mp3") || ext.eq_ignore_ascii_case("wav")
+                        })
+                    {
+                        if let Some(app) = app_weak.upgrade() {
+                            if let Ok(settings) = runtime.block_on(core.load_settings()) {
+                                apply_meeting_reminders(&app, &settings);
+                            }
+                            app.set_sync_status(UiMessage::plain(
+                                "Choose an MP3 or WAV audio file.",
+                            ));
+                        }
+                        return;
+                    }
+                    MeetingReminderSound::File(path.to_path_buf())
+                }
+                _ => return,
+            };
+            let result = runtime.block_on(
+                core.file_core()
+                    .update_meeting_reminders(move |config| config.sound = sound),
+            );
+            if let Some(app) = app_weak.upgrade() {
+                apply_meeting_reminder_result(&app, result);
+            }
+        });
+    });
+}
+
+#[cfg(target_os = "windows")]
+fn apply_meeting_reminder_result(
+    app: &AppWindow,
+    result: flectar_mail_core::error::Result<flectar_mail_core::models::Settings>,
+) {
+    match result {
+        Ok(settings) => apply_meeting_reminders(app, &settings),
+        Err(error) => app.set_sync_status(UiMessage::detail(
+            "Could not save calendar reminders: {}",
+            error,
+        )),
+    }
+}
+
 /// Wires the Updates card and the sidebar notice to src/updates.rs, and
 /// starts checking in builds that offer it.
 pub(super) fn register_update_callbacks(
@@ -116,6 +264,9 @@ pub(super) fn register_settings_preference_callbacks(
     state: &Rc<RefCell<InboxState>>,
     runtime: &tokio::runtime::Handle,
 ) {
+    #[cfg(target_os = "windows")]
+    register_meeting_reminders(app, state, runtime);
+
     let app_weak = app.as_weak();
     let state_for_notifications = Rc::clone(state);
     let runtime_for_notifications = runtime.clone();

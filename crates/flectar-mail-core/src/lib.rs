@@ -8609,55 +8609,7 @@ impl Core {
     }
 
     pub async fn list_events(&self, start_ms: i64, end_ms: i64) -> Result<Vec<CalendarEvent>> {
-        let (mut events, masters) = self
-            .calendar_db
-            .read(move |conn| {
-                Ok((
-                    repo::calendar::list_range(conn, start_ms, end_ms)?,
-                    repo::calendar::recurring_masters(conn, end_ms)?,
-                ))
-            })
-            .await?;
-        let own = own_addresses_of(
-            &self.db,
-            events
-                .iter()
-                .chain(masters.iter().map(|master| &master.event)),
-        )
-        .await?;
-
-        // Expand recurring series into concrete occurrences. Occurrences keep
-        // the master's row id (edits/deletes address the whole series in v1);
-        // unsupported rules fall back to the master row alone.
-        for m in masters {
-            let Some(rrule) = m.event.rrule.clone() else {
-                continue;
-            };
-            let duration = m
-                .event
-                .ends_at
-                .map(|e| e - m.event.starts_at)
-                .unwrap_or(1_800_000);
-            let Some(occs) = caldav::rrule::expand(
-                &rrule,
-                m.event.starts_at,
-                duration,
-                m.event.all_day,
-                m.ical_raw.as_deref(),
-                start_ms,
-                end_ms,
-            ) else {
-                continue; // unsupported rule: the master entry stands alone
-            };
-            events.retain(|e| e.id != m.event.id);
-            let guests = occurrence_guests(m.ical_raw.as_deref());
-            for occ in occs {
-                events.push(occurrence_event(&m.event, occ, &guests, &own));
-            }
-        }
-        events.sort_by_key(|e| e.starts_at);
-        mark_invitations(&mut events, &own);
-        Ok(events)
+        calendar_events_in_range(&self.db, &self.calendar_db, start_ms, end_ms).await
     }
 
     /// Create a meeting. The event lands on the local calendar immediately;
@@ -11568,6 +11520,22 @@ impl Core {
         self.db.read(|conn| repo::settings::get(conn)).await
     }
 
+    pub async fn update_meeting_reminders(
+        &self,
+        update: impl FnOnce(&mut crate::models::MeetingReminders) + Send + 'static,
+    ) -> Result<Settings> {
+        self.db
+            .write(move |conn| {
+                let mut settings = repo::settings::get(conn)?;
+                let mut reminders = settings.calendar_reminders();
+                update(&mut reminders);
+                settings.meeting_reminders = Some(reminders);
+                repo::settings::set(conn, &settings)?;
+                Ok(settings)
+            })
+            .await
+    }
+
     pub async fn set_settings(&self, settings: Settings) -> Result<()> {
         let oauth_settings = settings.clone();
         let now_ms = chrono::Utc::now().timestamp_millis();
@@ -13055,6 +13023,62 @@ pub(crate) fn occurrence_event(
         event.attendees = guests.clone();
     }
     event
+}
+
+async fn calendar_events_in_range(
+    db: &Db,
+    calendar_db: &Db,
+    start_ms: i64,
+    end_ms: i64,
+) -> Result<Vec<CalendarEvent>> {
+    let (mut events, masters) = calendar_db
+        .read(move |conn| {
+            Ok((
+                repo::calendar::list_range(conn, start_ms, end_ms)?,
+                repo::calendar::recurring_masters(conn, end_ms)?,
+            ))
+        })
+        .await?;
+    let own = own_addresses_of(
+        db,
+        events
+            .iter()
+            .chain(masters.iter().map(|master| &master.event)),
+    )
+    .await?;
+
+    // Expand recurring series into concrete occurrences. Occurrences keep
+    // the master's row id (edits/deletes address the whole series in v1);
+    // unsupported rules fall back to the master row alone.
+    for m in masters {
+        let Some(rrule) = m.event.rrule.clone() else {
+            continue;
+        };
+        let duration = m
+            .event
+            .ends_at
+            .map(|e| e - m.event.starts_at)
+            .unwrap_or(1_800_000);
+        let Some(occs) = caldav::rrule::expand(
+            &rrule,
+            m.event.starts_at,
+            duration,
+            m.event.all_day,
+            m.ical_raw.as_deref(),
+            start_ms,
+            end_ms,
+        ) else {
+            continue; // unsupported rule: the master entry stands alone
+        };
+        events.retain(|e| e.id != m.event.id);
+        let guests = occurrence_guests(m.ical_raw.as_deref());
+        for occ in occs {
+            events.push(occurrence_event(&m.event, occ, &guests, &own));
+        }
+    }
+    events.sort_by_key(|e| e.starts_at);
+    mark_invitations(&mut events, &own);
+    Ok(events)
 }
 
 /// Whether an event reminds the user before it starts. An invitation does

@@ -20,15 +20,20 @@ use super::{
     Response, parse_payload, payload, respond,
 };
 use crate::platform::windows_install::{command_executable, package_family_name, same_file};
+use flectar_mail_core::models::{CalendarEvent, MeetingReminderSound};
 use std::{
-    cell::Cell,
+    cell::{Cell, RefCell},
     ffi::c_void,
     sync::{Arc, mpsc},
 };
 use tokio::sync::oneshot;
 use windows::{
     Data::Xml::Dom::XmlDocument,
-    Foundation::{DateTime, IReference, PropertyValue},
+    Foundation::{DateTime, IReference, PropertyValue, Uri},
+    Media::{
+        Core::MediaSource,
+        Playback::{MediaPlayer, MediaPlayerAudioCategory},
+    },
     UI::Notifications::{
         BadgeNotification, BadgeUpdateManager, NotificationSetting, ToastNotification,
         ToastNotificationHistory, ToastNotificationManager, ToastNotifier,
@@ -68,6 +73,8 @@ const PACKAGED_ACTIVATOR: GUID = GUID::from_u128(0x6D5AB7B0_F5FC_4A63_B767_DB4CE
 const ACTIVATION_ARGUMENT: &str = "--toast-activated";
 /// The new-mail sound of the user's sound scheme.
 const MAIL_SOUND: &str = "ms-winsoundevent:Notification.Mail";
+const DEFAULT_SOUND: &str = "Notification.Default";
+const REMINDER_SOUND: &str = "Notification.Reminder";
 /// What reading the notification setting of an app without package identity
 /// fails with until the app has shown a notification: ERROR_NOT_FOUND.
 const SETTING_NOT_KEPT_YET: HRESULT = HRESULT(0x8007_0490_u32 as i32);
@@ -199,6 +206,8 @@ pub(crate) fn host() -> Option<Arc<dyn NotificationHost>> {
 /// Work for the toast thread, with where its answer goes.
 enum Job {
     Show(Vec<Alert>, oneshot::Sender<Vec<Result<(), Failure>>>),
+    Meeting(CalendarEvent, MeetingReminderSound, oneshot::Sender<()>),
+    PreviewMeetingSound(MeetingReminderSound, oneshot::Sender<bool>),
     Withdraw(Vec<AlertId>, oneshot::Sender<()>),
     Availability(oneshot::Sender<Availability>),
     Badge(Option<u32>, oneshot::Sender<()>),
@@ -231,6 +240,14 @@ impl NotificationHost for Host {
     fn show(&self, alerts: Vec<Alert>) -> HostFuture<Vec<Result<(), Failure>>> {
         let gone = vec![Err(Failure::Retry("the toast thread stopped".into())); alerts.len()];
         self.ask(|answer| Job::Show(alerts, answer), gone)
+    }
+
+    fn show_meeting(&self, meeting: CalendarEvent, sound: MeetingReminderSound) -> HostFuture<()> {
+        self.ask(|answer| Job::Meeting(meeting, sound, answer), ())
+    }
+
+    fn preview_meeting_sound(&self, sound: MeetingReminderSound) -> HostFuture<bool> {
+        self.ask(|answer| Job::PreviewMeetingSound(sound, answer), false)
     }
 
     fn withdraw(&self, ids: Vec<AlertId>) -> HostFuture<()> {
@@ -312,6 +329,15 @@ fn serve(install: &Install, jobs: &mpsc::Receiver<Job>) {
             Job::Show(alerts, answer) => {
                 let _ = answer.send(toasts.show(&alerts));
             }
+            Job::Meeting(event, sound, answer) => {
+                if let Err(error) = toasts.show_meeting(&event, &sound) {
+                    tracing::debug!(%error, "notifications: could not show a calendar reminder");
+                }
+                let _ = answer.send(());
+            }
+            Job::PreviewMeetingSound(sound, answer) => {
+                let _ = answer.send(toasts.preview_meeting_sound(&sound));
+            }
             Job::Withdraw(ids, answer) => {
                 for id in ids {
                     toasts.withdraw(id);
@@ -337,6 +363,7 @@ struct Toasts {
     aumid: Option<HSTRING>,
     /// Whether this run introduced the copy to Windows (see [`Toasts::setting`]).
     introduced: Cell<bool>,
+    meeting_audio: RefCell<Option<MediaPlayer>>,
 }
 
 impl Toasts {
@@ -347,6 +374,7 @@ impl Toasts {
                 install => Some(HSTRING::from(install.aumid())),
             },
             introduced: Cell::new(false),
+            meeting_audio: RefCell::new(None),
         }
     }
 
@@ -446,6 +474,103 @@ impl Toasts {
                 shown.map_err(|error| Failure::Retry(error.message()))
             })
             .collect()
+    }
+
+    fn show_meeting(
+        &self,
+        event: &CalendarEvent,
+        sound: &MeetingReminderSound,
+    ) -> windows::core::Result<()> {
+        if self.availability() != Availability::Allowed {
+            return Ok(());
+        }
+        let audio = match sound {
+            MeetingReminderSound::Silent | MeetingReminderSound::File(_) => {
+                r#"<audio silent="true"/>"#.to_owned()
+            }
+            MeetingReminderSound::Default => {
+                format!(r#"<audio src="ms-winsoundevent:{DEFAULT_SOUND}"/>"#)
+            }
+            MeetingReminderSound::Reminder => {
+                format!(r#"<audio src="ms-winsoundevent:{REMINDER_SOUND}"/>"#)
+            }
+        };
+        let document = XmlDocument::new()?;
+        let title = event
+            .summary
+            .as_deref()
+            .filter(|title| !title.is_empty())
+            .unwrap_or("Calendar event");
+        let starts_at = chrono::DateTime::<chrono::Utc>::from_timestamp_millis(event.starts_at)
+            .map(|date| {
+                date.with_timezone(&chrono::Local)
+                    .format("%H:%M")
+                    .to_string()
+            })
+            .unwrap_or_default();
+        document.LoadXml(&HSTRING::from(format!(
+            r#"<toast launch="calendar-reminder"><visual><binding template="ToastGeneric"><text>{}</text><text>{}</text></binding></visual>{audio}</toast>"#,
+            xml_escape(title),
+            xml_escape(&starts_at),
+        )))?;
+        let toast = ToastNotification::CreateToastNotification(&document)?;
+        let expires: IReference<DateTime> =
+            PropertyValue::CreateDateTime(date_time(event.starts_at))?.cast()?;
+        toast.SetExpirationTime(&expires)?;
+        self.notifier()?.Show(&toast)?;
+        if let MeetingReminderSound::File(path) = sound
+            && let Err(error) = self.play_meeting_audio(path)
+        {
+            tracing::debug!(%error, "notifications: could not play the selected calendar sound");
+        }
+        Ok(())
+    }
+
+    fn preview_meeting_sound(&self, sound: &MeetingReminderSound) -> bool {
+        use windows_sys::Win32::Media::Audio::{
+            PlaySoundW, SND_ALIAS, SND_ASYNC, SND_NODEFAULT, SND_SYSTEM,
+        };
+
+        if let Some(player) = self.meeting_audio.borrow_mut().take() {
+            let _ = player.Close();
+        }
+        // SAFETY: null arguments stop the previous asynchronous preview.
+        unsafe { PlaySoundW(std::ptr::null(), std::ptr::null_mut(), 0) };
+        let alias = match sound {
+            MeetingReminderSound::Default => DEFAULT_SOUND,
+            MeetingReminderSound::Reminder => REMINDER_SOUND,
+            MeetingReminderSound::Silent => return true,
+            MeetingReminderSound::File(path) => {
+                return path.is_file() && self.play_meeting_audio(path).is_ok();
+            }
+        };
+        let alias: Vec<u16> = alias.encode_utf16().chain([0]).collect();
+        // SAFETY: the string is NUL-terminated and is a sound alias, so
+        // Windows resolves it before starting asynchronous playback.
+        unsafe {
+            PlaySoundW(
+                alias.as_ptr(),
+                std::ptr::null_mut(),
+                SND_ALIAS | SND_ASYNC | SND_NODEFAULT | SND_SYSTEM,
+            ) != 0
+        }
+    }
+
+    fn play_meeting_audio(&self, path: &std::path::Path) -> windows::core::Result<()> {
+        let local = url::Url::from_file_path(path)
+            .map_err(|_| windows::core::Error::from_hresult(HRESULT(0x8007_0057_u32 as i32)))?;
+        let source = MediaSource::CreateFromUri(&Uri::CreateUri(&HSTRING::from(local.as_str()))?)?;
+        let mut audio = self.meeting_audio.borrow_mut();
+        if let Some(previous) = audio.take() {
+            let _ = previous.Close();
+        }
+        let player = MediaPlayer::new()?;
+        player.CommandManager()?.SetIsEnabled(false)?;
+        player.SetAudioCategory(MediaPlayerAudioCategory::Alerts)?;
+        player.SetSource(&source)?;
+        player.Play()?;
+        *audio = Some(player);
+        Ok(())
     }
 
     fn withdraw(&self, id: AlertId) {
@@ -598,7 +723,9 @@ impl INotificationActivationCallback_Impl for Activator_Impl {
         }
         // SAFETY: COM passes a NUL-terminated string valid for the call.
         let arguments = unsafe { invokedargs.to_string() }.unwrap_or_default();
-        if let Some((route, act)) = parse_payload(&arguments) {
+        if arguments == "calendar-reminder" {
+            super::raise(None);
+        } else if let Some((route, act)) = parse_payload(&arguments) {
             respond(Response {
                 route,
                 act,

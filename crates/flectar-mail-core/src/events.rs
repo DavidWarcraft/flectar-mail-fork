@@ -145,6 +145,7 @@ pub enum CoreEvent {
     EventReminder {
         event: Box<crate::models::CalendarEvent>,
         occurrence_start: i64,
+        sound: crate::models::MeetingReminderSound,
     },
     /// A local edit lost against the server (kept as a conflict copy).
     CalendarConflict {
@@ -211,6 +212,10 @@ impl EventBus {
 
     pub fn subscribe(&self) -> broadcast::Receiver<CoreEvent> {
         self.tx.subscribe()
+    }
+
+    pub(crate) fn has_subscribers(&self) -> bool {
+        self.tx.receiver_count() > 0
     }
 }
 

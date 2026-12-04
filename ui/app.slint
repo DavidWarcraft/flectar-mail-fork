@@ -345,6 +345,10 @@ export global I18n {
     }
 
     ui-message-settings(key, argument, second-argument, third-argument) => {
+        if (key == "Choose calendar reminder sound") { return @tr("Choose calendar reminder sound"); }
+        if (key == "Audio files") { return @tr("Audio files"); }
+        if (key == "Choose an MP3 or WAV audio file.") { return @tr("Choose an MP3 or WAV audio file."); }
+        if (key == "Could not save calendar reminders: {}") { return @tr("Could not save calendar reminders: {}", argument); }
         if (key == "All accounts") { return @tr("All accounts"); }
         if (key == "Name this rule.") { return @tr("Name this rule."); }
         if (key == "Condition {}: give a size in KB.") { return @tr("Condition {}: give a size in KB.", argument); }

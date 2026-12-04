@@ -3,6 +3,8 @@ import { Button } from "../components/button.slint";
 import { AppTheme, LayoutMetrics } from "../design-system.slint";
 import { TypeScale } from "../typography.slint";
 import { Badge } from "../components/badge.slint";
+import { FocusVisibleScope } from "../components/focus-visible-scope.slint";
+import { FocusRing } from "../components/focus-ring.slint";
 
 component DetailField inherits Rectangle {
     in property <string> label;
@@ -10,6 +12,9 @@ component DetailField inherits Rectangle {
     in property <color> label-color;
     in property <color> value-color;
     in property <bool> multiline: false;
+    in property <string> link-url;
+    in property <color> link-color;
+    callback open-link(string);
 
     visible: root.value != "";
     height: root.visible ? field-value.y + field-value.height : 0px;
@@ -32,11 +37,46 @@ component DetailField inherits Rectangle {
         width: parent.width;
         height: max(root.multiline ? 57px : 29px, self.preferred-height);
         text: root.value;
-        color: root.value-color;
+        color: root.link-url != "" ? root.link-color : root.value-color;
         font-size: TypeScale.secondary;
         overflow: root.multiline ? clip : elide;
         wrap: root.multiline ? word-wrap : no-wrap;
         vertical-alignment: top;
+        accessible-label: root.link-url == "" ? root.value : "";
+    }
+    if root.link-url != "" : Rectangle {
+        x: field-value.x;
+        y: field-value.y;
+        width: min(field-value.width, field-value.preferred-width);
+        height: field-value.height;
+        forward-focus: keyboard;
+        accessible-role: button;
+        accessible-label: root.value;
+        accessible-action-default => { root.open-link(root.link-url); }
+
+        Rectangle {
+            y: max(0px, field-value.preferred-height - 1px);
+            height: 1px;
+            background: root.link-color;
+        }
+        if keyboard.focus-visible : FocusRing {
+            around-width: parent.width;
+            around-height: parent.height;
+        }
+        keyboard := FocusVisibleScope {
+            accessible-role: none;
+            key-pressed(event) => {
+                if event.text == Key.Return || event.text == Key.Space {
+                    root.open-link(root.link-url);
+                    return accept;
+                }
+                reject
+            }
+        }
+        TouchArea {
+            mouse-cursor: pointer;
+            clicked => { keyboard.focus(); keyboard.pointer-activated(); root.open-link(root.link-url); }
+        }
     }
 }
 
@@ -138,6 +178,8 @@ export component CalendarDetailsDialog inherits Rectangle {
     in property <string> calendar;
     in property <string> account;
     in property <string> location;
+    in property <string> location-url;
+    in property <[string]> location-links;
     in property <string> organizer;
     in property <string> access;
     in property <string> sync;
@@ -155,6 +197,7 @@ export component CalendarDetailsDialog inherits Rectangle {
     in property <string> attendees;
     in property <string> description;
     in property <string> join-url;
+    in property <[string]> links;
     in property <bool> editable: false;
     in property <color> accent;
     in property <color> accent-soft;
@@ -265,7 +308,22 @@ export component CalendarDetailsDialog inherits Rectangle {
                 DetailField { label: @tr("WHEN"); value: root.date-time; label-color: root.muted-text; value-color: root.title-color; }
                 DetailField { label: @tr("CALENDAR"); value: root.calendar; label-color: root.muted-text; value-color: root.title-color; }
                 DetailField { label: @tr("ACCOUNT"); value: root.account; label-color: root.muted-text; value-color: root.title-color; }
-                DetailField { label: @tr("LOCATION"); value: root.location; label-color: root.muted-text; value-color: root.title-color; }
+                DetailField {
+                    label: @tr("LOCATION");
+                    value: root.location;
+                    label-color: root.muted-text;
+                    value-color: root.title-color;
+                    link-url: root.location-url;
+                    link-color: root.accent;
+                    open-link(url) => { root.open-link(url); }
+                }
+                for url in root.location-links : Button {
+                    height: max(root.compact ? 40px : 32px, self.label-height);
+                    min-width: 0px;
+                    wrap-label: true;
+                    text: url;
+                    clicked => { root.open-link(url); }
+                }
                 DetailField { label: @tr("ORGANIZER"); value: root.organizer; label-color: root.muted-text; value-color: root.title-color; }
                 DetailField { label: @tr("ACCESS"); value: root.access; label-color: root.muted-text; value-color: root.title-color; }
                 DetailField { label: @tr("SYNC"); value: root.sync; label-color: root.muted-text; value-color: root.title-color; }
@@ -282,6 +340,18 @@ export component CalendarDetailsDialog inherits Rectangle {
                 DetailField { label: @tr("RECURRENCE"); value: root.recurrence; label-color: root.muted-text; value-color: root.title-color; }
                 DetailField { label: @tr("ATTENDEES"); value: root.attendees; multiline: true; label-color: root.muted-text; value-color: root.title-color; }
                 DetailField { label: @tr("DESCRIPTION"); value: root.description; multiline: true; label-color: root.muted-text; value-color: root.title-color; }
+                if root.kind == "event" && root.join-url != "" && (root.editable || root.removable) : Button {
+                    text: @tr("Open meeting link");
+                    clicked => { root.open-link(root.join-url); }
+                }
+                for url in root.links : Button {
+                    visible: url != root.join-url;
+                    height: self.visible ? max(root.compact ? 40px : 32px, self.label-height) : 0px;
+                    min-width: 0px;
+                    wrap-label: true;
+                    text: url;
+                    clicked => { root.open-link(url); }
+                }
             }
         }
 
